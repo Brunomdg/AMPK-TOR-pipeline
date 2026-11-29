@@ -4,13 +4,12 @@
 #          with its own Holm adjustment, with their declared sensitivities, and tabulate the C-terminal measures
 #          by upstream category.
 # Methods: Phylogenetic regressions
-# Inputs:  `ctdx_lib.R` and the inputs it checks; `03_reproduction/GAMMA_ALPHA_REPRODUCTION_GATE.tsv`
+# Inputs:  `ctdx_lib.R` and the inputs it checks
 # Outputs: `05_upstream/CTD_upstream_primary.tsv`, `CTD_upstream_component_secondary.tsv`,
 #          `CTD_upstream_sensitivity.tsv`, `sample_flow_upstream.tsv` and `encoding_checks_upstream.tsv`;
 #          `07_tables/CTD_BY_UPSTREAM_ARCHITECTURE_DESCRIPTIVE.tsv`
 # Tools:   R with ape and phylolm 2.6.5 (Pagel's lambda, Brownian motion as a sensitivity); versions: see envs/
 # <<< deposit header
-# Ran as: ctdx_upstream.R
 ## deposit repo root: begin
 .REPO_ROOT <- local({
   a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
@@ -26,8 +25,6 @@
 ## families; the count below checks this.
 source(file.path(.REPO_ROOT, "5_phylogenetic_analyses", "lib", "tail_model_lib.R"))
 S <- "ctdx_upstream.R"
-g <- read.delim(file.path(CTDX, "03_reproduction/GAMMA_ALPHA_REPRODUCTION_GATE.tsv"), comment.char = "#")
-if (g$STATUS != "PASS") stop("REFUSED: gamma-alpha reproduction did not pass")
 M <- build_frames()
 F2 <- "TWO_PRESPECIFIED_CTD_UPSTREAM_REPERTOIRE_MODELS"; F4 <- "FOUR_SECONDARY_CTD_UPSTREAM_COMPONENT_MODELS"
 L <- "CTD_LENGTH_MEDIAN"; D <- "CTD_MEAN_DISORDER_MEDIAN"

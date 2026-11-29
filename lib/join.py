@@ -7,7 +7,6 @@
 # Outputs: the matched keys and the number of controls found, returned; a self-test report when run directly
 # Tools:   Python 3 standard library and the project module `accessions`; versions: see envs/
 # <<< deposit header
-# Ran as: rl_join.py
 """A join across tools that must show it works before its result is believed.
 
 Why this exists. On 2 September 2026 a join between the project's protein identifiers and the raw
@@ -32,10 +31,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
-# One definition, in accessions. This module used to carry a second normalise() that differed
-# from accessions's by the removal of the '||' prefix, so the project had two functions that each
-# claimed to be the single accession normalisation. The behaviour kept is this module's (the
-# superset); it now lives in accessions and is re-exported here so existing imports keep working.
+# One definition, in accessions. The single accession normalisation lives there and is
+# re-exported here, so that imports of either module get the same function.
 from accessions import normalise  # noqa: F401
 
 

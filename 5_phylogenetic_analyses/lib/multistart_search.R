@@ -9,7 +9,6 @@
 #          `sessionInfo.txt`
 # Tools:   R; phylolm 2.6.5 (phyloglm, logistic_MPLE, btol = 30; the version is checked here)
 # <<< deposit header
-# Ran as: core_multistart_helper.R for the core-complement fits and network10_multistart_helper.R for the
 # ordered-pair fits. The two were the same code: the only differences were this header and a hardcoded output
 # folder on the first line of the core copy. `D` now always comes from the caller.
 if (!exists("D")) stop("REFUSED: the calling script must set D, the output folder, before sourcing this file")

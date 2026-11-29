@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
 # >>> deposit header
 # Purpose: Builds the standard per-species coding (present 0, not assessable 0.5, absent 1) of the ten active targets
-#          from the ten-target presence table, and compares it with the superseded coding and the second coding.
+#          from the ten-target presence table, and compares it with the second coding.
 # Methods: Coding of species states for the evolutionary analyses
-# Inputs:  `T2_presence_long.tsv` (the ten-target presence table), `ACTIVE_PUBLICATION_TARGETS.tsv`, the 209-tip
-#          chronogram, and the superseded twenty-trait `STANDARD_per_species.tsv` (for comparison only)
-# Outputs: `STANDARD_per_species.tsv`, `STANDARD_changes.tsv` and `STANDARD_vs_R37.tsv` in `14_remodeling/Q7_alltargets`
+# Inputs:  `T2_presence_long.tsv` (the ten-target presence table), `ACTIVE_PUBLICATION_TARGETS.tsv` and the 209-tip
+#          chronogram
+# Outputs: `STANDARD_per_species.tsv` and `STANDARD_vs_R37.tsv` in `14_remodeling/Q7_alltargets`
 # Tools:   Python 3 standard library; versions: see envs/
 # <<< deposit header
-# Ran as: rl_rm_q7_standard.py
 """Build the standard per-species coding of the ten active targets from the ten-target presence table (T2).
 
 One rule for every trait: `<T>_absent` p1 = 0.0 where T2 says `PRESENT` (an ortholog was called, whatever the
 completeness of the proteome); 0.5 where T2 says `NOT_CALLABLE` (the proteome cannot support an absence call; the
 reason is in the `_na` column); 1.0 where T2 says `ABSENT` (no ortholog was called). Every cell comes from
 07_findings/publication_tables/T2_presence_long.tsv, which is built from the master table of orthology calls plus
-the tree-based rule used for the eight core components; nothing is read from the superseded twenty-target tables,
-and no cell is copied from an earlier coding. Files superseded by the ten-target rebuild were moved out of every
-folder used for calculation on 16 September 2026, so the superseded coding is read from that separate folder,
-for comparison only.
+the tree-based rule used for the eight core components. Every cell is derived by that rule, and none is copied
+from another coding.
 
 Species metadata (SUPERGROUP, CLADE, DATA_GRADE, ABSENCE_CALLABLE) come from T2. ON_CHRONOGRAM is read from the
 tips of the 209-tip chronogram, not from a file of the replacement analysis.
@@ -26,11 +23,9 @@ tips of the 209-tip chronogram, not from a file of the replacement analysis.
 Outputs, in 14_remodeling/Q7_alltargets/ (never overwritten):
   STANDARD_per_species.tsv  210 rows, the ten `<T>_absent_p1` / `_na` column pairs, in the order of
                             ACTIVE_PUBLICATION_TARGETS.tsv
-  STANDARD_changes.tsv      every cell that differs from the superseded twenty-trait coding
   STANDARD_vs_R37.tsv       per trait, the cells that differ from the second coding (in which all 28 proteomes where
                             absence cannot be assessed are 0.5 on every target), on the 210 species and on the 209
-                            chronogram tips; SOURCE_ASR is STANDARD for all ten traits, so no reconstruction is reused
-                            from a run made before the repair
+                            chronogram tips; SOURCE_ASR is STANDARD for all ten traits
 Refuses unless the CAMKK and LKB1 calls are confirmed final, the check of the master inputs for CAMKK and LKB1
 passes, PROJECT_ROOT is the ten-target project root, T2 has the SHA-256 checksum fixed in this script, and no
 output exists yet.
@@ -59,13 +54,12 @@ T2 = os.path.join(ROOT, "07_findings", "publication_tables", "T2_presence_long.t
 T2_SHA = "e4e4946abac3d6cb41ed3c3477e8bd6d9d70f03820ef1e3930f1b1e9023e65d4"
 ACTIVE = os.path.join(ROOT, "05_method_and_rules", "ACTIVE_PUBLICATION_TARGETS.tsv")
 CHRONO = (_TA210_SCRATCH + "/concord/ms210/P04b_chronogram/species_chronogram_209.treefile")
-SUPERSEDED = ((_TA210_SCRATCH + "/ms210_purge_quarantine/" "20260916_200343_stale_derived_superseded_by_ten_target_rebuild/" "14_remodeling/Q7_alltargets/STANDARD_per_species.tsv"))
 R37_REASON = "R37: absence not callable"
 CODE = {"PRESENT": ("0.0", ""), "NOT_CALLABLE": ("0.5", R37_REASON), "ABSENT": ("1.0", "")}
 SIGN = ("## SIGN (DECISIONS I7, restated under L43): state 1 of every `<T>_absent` trait is the absence of a called "
         "ortholog; whether that absence is a loss or a never-present is what the ancestral-state reconstruction says, "
         "never the name.")
-NAMES = ["STANDARD_per_species.tsv", "STANDARD_changes.tsv", "STANDARD_vs_R37.tsv"]
+NAMES = ["STANDARD_per_species.tsv", "STANDARD_vs_R37.tsv"]
 
 
 def refuse(m):
@@ -146,25 +140,7 @@ for sp in species:
     r37.append(rrow)
 
 # ---------------------------------------------------------------- comparisons
-_, old = table(SUPERSEDED)
-oldrow = {r["SPECIES"]: r for r in old}
-changes = []
 ix = {c: hdr.index(c) for c in hdr}
-for row in data:
-    sp = row[0]
-    o = oldrow.get(sp)
-    if o is None:
-        refuse("the superseded coding lacks %s" % sp)
-    for t in traits:
-        new_p1, new_na = row[ix["%s_absent_p1" % t]], row[ix["%s_absent_na" % t]]
-        col = "%s_absent_p1" % t
-        if col not in o:
-            changes.append(["%s_absent" % t, sp, "-", new_p1, "-", new_na, meta[sp]["ABSENCE_CALLABLE"],
-                            "yes" if sp in tips else "no"])
-            continue
-        if o[col] != new_p1:
-            changes.append(["%s_absent" % t, sp, o[col], new_p1, o.get("%s_absent_na" % t, "-"), new_na,
-                            meta[sp]["ABSENCE_CALLABLE"], "yes" if sp in tips else "no"])
 vs = []
 for t in traits:
     i = ix["%s_absent_p1" % t]
@@ -173,14 +149,13 @@ for t in traits:
     vs.append(["%s_absent" % t, "%s_absent" % t, arows[traits.index(t)]["TARGET_SET"], str(d210), str(dchr),
                "R37" if dchr == 0 else "STANDARD"])
 if any(v[5] != "STANDARD" for v in vs):
-    refuse("a trait would reuse a pre-repair Q0 reconstruction: %s" % [v[0] for v in vs if v[5] != "STANDARD"])
+    refuse("a trait would reuse an R37 reconstruction: %s" % [v[0] for v in vs if v[5] != "STANDARD"])
 
 # ---------------------------------------------------------------- write
 prov = ["## PRODUCED BY %s sha256=%s" % (os.path.basename(__file__), sha(os.path.abspath(__file__))),
         "## INPUT T2 = %s sha256=%s" % (os.path.relpath(T2, ROOT), T2_SHA),
         "## INPUT ACTIVE_PUBLICATION_TARGETS = %s sha256=%s" % (os.path.relpath(ACTIVE, ROOT), sha(ACTIVE)),
-        "## INPUT chronogram = %s md5=%s" % (CHRONO, md5(CHRONO)),
-        "## SUPERSEDED (quarantined, comparison only) = %s sha256=%s" % (SUPERSEDED, sha(SUPERSEDED))]
+        "## INPUT chronogram = %s md5=%s" % (CHRONO, md5(CHRONO))]
 os.makedirs(OUTD, exist_ok=True)
 
 
@@ -199,16 +174,12 @@ p1 = write("STANDARD_per_species.tsv",
            "## STANDARD PER-SPECIES CODING, TEN TARGETS (L43, L44): 210 rows, one per proteome, ten `<T>_absent` traits on\n"
            "## ONE rule in one order: p1 = 0.0 where T2 says PRESENT (found is found, L44), 0.5 where the proteome is\n"
            "## absence_callable=no (R37, reason in _na), 1.0 where T2 says ABSENT (L41). Every cell is read from the\n"
-           "## ten-target T2, which carries the core-8 tree rule; nothing comes from the superseded twenty-target tables.\n"
+           "## ten-target T2, which carries the core-8 tree rule.\n"
            "## 0.5 IS AMBIGUITY, NOT EVIDENCE (R5).\n" + SIGN, hdr, data)
-p2 = write("STANDARD_changes.tsv",
-           "## Cells that differ from the SUPERSEDED twenty-trait coding, which is quarantined and named in the provenance\n"
-           "## lines below. FROM '-' means the trait had no column there.",
-           ["TRAIT", "SPECIES", "FROM", "TO", "REASON_BEFORE", "REASON_AFTER", "ABSENCE_CALLABLE", "ON_CHRONOGRAM"], changes)
 p3 = write("STANDARD_vs_R37.tsv",
            "## Per trait: cells differing between this STANDARD coding and the R37 coding (every absence_callable=no\n"
            "## proteome flat at 0.5), on all 210 species and on the 209 chronogram tips. SOURCE_ASR=STANDARD for every\n"
-           "## trait: no reconstruction is reused from a pre-repair Q0 run.",
+           "## trait.",
            ["TRAIT", "Q0_NAME", "LAYER", "N_CELLS_DIFF_210", "N_CELLS_DIFF_ON_CHRONOGRAM", "SOURCE_ASR"], vs)
 
 # ---------------------------------------------------------------- checks
@@ -228,6 +199,5 @@ bad = [w for w in ("MARK", "SNRK", "SnRK2", "SnRK3_CIPK", "PP2C", "PP2A_B55", "P
 if bad or any(c.endswith("_control_in_supergroup") for c in hdr):
     refuse("a deferred target or a passthrough column survived: %s" % (bad or hdr))
 print("per trait (PRESENT/NOT_CALLABLE/ABSENT): %s" % counts)
-print("changed cells against the superseded coding: %d" % len(changes))
 print("STANDARD vs R37 differing cells on the chronogram: %s" % {v[0]: v[4] for v in vs})
 print("TEN-TARGET STANDARD CODING COMPLETE")

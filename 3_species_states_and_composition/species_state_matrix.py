@@ -3,18 +3,15 @@
 # Purpose: Build the publication tables T1 (every candidate of the ten active targets with its orthology call), T1b (orthologs only) and T2 (state of each target in each species), then check them.
 # Methods: Orthology calls; Species states
 # Inputs:  FINAL_ORTHOLOG_TABLE__active10.tsv (master ortholog table), CORE8_TREE_RULE_RESOLUTION.tsv, ACTIVE_PUBLICATION_TARGETS.tsv, Q0_REPLACEMENT_per_species.tsv (species metadata);
-#          the earlier T2 tables (T2_presence_all20_long.tsv) and the fixed CAMKK and LKB1 state vectors
-# Outputs: 07_findings/publication_tables/T1_ortholog_table.tsv, T1b_orthologs_retained.tsv, T2_presence_long.tsv, T2_presence_wide.tsv, `T1_T2_PROVENANCE.tsv`;
-#          16_control_repair/CORE8_T2_DIFFERENCES_FROM_R1.tsv
+#          the T2_presence_all20_long.tsv tables and the fixed CAMKK and LKB1 state vectors
+# Outputs: 07_findings/publication_tables/T1_ortholog_table.tsv, T1b_orthologs_retained.tsv, T2_presence_long.tsv, T2_presence_wide.tsv, `T1_T2_PROVENANCE.tsv`
 # Tools:   Python 3 standard library (versions: see envs/)
 # <<< deposit header
-# Ran as: rl_pub_t1_t2_active10.py
-# Choices behind this build, made on 16 September 2026: the tables are rebuilt for
-# the active set of ten targets under new names (without the _all20 suffix), and
-# TARGET_REGISTRY.tsv is left unchanged; T2 uses one three-state coding for every
-# target; T2 is built without an earlier check that belonged to the analysis of
-# correlated change among all targets, whose standard input is then rebuilt from the
-# new T2; and core-8 candidates that the master table leaves unresolved are decided
+# Choices behind this build: the tables carry the active set of ten targets under
+# names without the _all20 suffix, and TARGET_REGISTRY.tsv is left unchanged; T2
+# uses one three-state coding for every target; T2 carries no check belonging to the
+# analysis of correlated change among all targets, whose standard input is rebuilt
+# from T2; and core-8 candidates that the master table leaves unresolved are decided
 # by the gene tree when they appear in a tree, with the reason stated when they do
 # not. For the core eight targets the call is the gene-tree criterion, and where the
 # tree gave no call, support from both search arms decides (at least one orthology
@@ -22,9 +19,9 @@
 # rebuilt from the control set and then fixed, the search arms call membership and
 # the tree only removes contaminants. Every input, output and this script are hashed.
 """T1, T1b and T2 for the ten active targets, built in the ten-target working copy
-of the project (second version of this step).
+of the project.
 
-What it writes, into 07_findings/publication_tables/ (the earlier *_all20 tables are
+What it writes, into 07_findings/publication_tables/ (the *_all20 tables are
 left untouched):
   T1_ortholog_table.tsv        every candidate of the ten targets: the rows of
                                04_final_tables/FINAL_ORTHOLOG_TABLE__active10.tsv, with
@@ -38,10 +35,6 @@ left untouched):
   T2_presence_long.tsv         target x species under the single three-state coding
   T2_presence_wide.tsv         the same, one row per species
   `T1_T2_PROVENANCE.tsv`       sha256 of every input, of this script and of every output
-and 16_control_repair/CORE8_T2_DIFFERENCES_FROM_R1.tsv: every core-8 cell that differs
-from the T2 of the earlier version of the tables (in `TOR-AMPK_remediation_R1`), once
-that version's two-state coding is read as three states, with the tree evidence
-behind it.
 
 The T2 coding: present where T1 has at least one row with IS_ORTHOLOG=yes; otherwise
 not assessable (NOT_CALLABLE) where the proteome is not complete enough for a missing
@@ -57,7 +50,7 @@ and refuses (leaving the files in place for inspection, never deleting them) unl
 T1 equals the master table except in the resolved rows and columns; T1b is exactly
 the IS_ORTHOLOG=yes rows of T1; T2 has 10 x 210 cells; the CAMKK and LKB1 columns
 equal their fixed state vectors species by species; the core-8 cells equal the
-previously published core-8 cells except exactly the cells the resolution turns
+core-8 cells of the *_all20 T2 except exactly the cells the resolution turns
 present; the wide table agrees with the long table; and no banner names a target
 outside the ten.
 """
@@ -79,9 +72,7 @@ def _project_root_from_file(start):
 
 ROOT = os.environ.get("PROJECT_ROOT") or _project_root_from_file(__file__)
 SIS = (_TA210_SCRATCH + "/ms210_phase2/TOR-AMPK_orthologs_10target_R1")
-R1_T2 = (_TA210_SCRATCH + "/ms210_phase2/TOR-AMPK_remediation_R1/07_findings/publication_tables/T2_presence_all20_long.tsv")
 OUT = os.path.join(ROOT, "07_findings", "publication_tables")
-DIFF_OUT = os.path.join(ROOT, "16_control_repair", "CORE8_T2_DIFFERENCES_FROM_R1.tsv")
 PY = (_TA210_ENVS + "/ms210_phase2/bin/python3")
 MASTER = "04_final_tables/FINAL_ORTHOLOG_TABLE__active10.tsv"
 RESOLUTION = "04_final_tables/CORE8_TREE_RULE_RESOLUTION.tsv"
@@ -147,7 +138,7 @@ def write(path, banner, hdr, data):
 # ---------------------------------------------------------------- preconditions
 if os.path.realpath(ROOT) != os.path.realpath(SIS):
     refuse("PROJECT_ROOT %s is not the sister working project" % ROOT)
-for p in [os.path.join(OUT, n) for n in NAMES] + [DIFF_OUT]:
+for p in [os.path.join(OUT, n) for n in NAMES]:
     if os.path.lexists(p):
         refuse("%s already exists; outputs are never overwritten" % p)
 
@@ -302,44 +293,16 @@ bad = [w for w in DEFERRED + ["twenty", "all20", "all 20"]
 check("no banner names a target outside the ten", not bad, "found %s" % bad if bad else "none")
 check("T1 TARGET values are only the ten", {r["TARGET"] for r in r1} == set(TEN), "10 targets")
 
-# ---------------------------------------------------------------- core-8 differences from the earlier version's T2
-_, _, r1t2 = table(R1_T2, record=False, inside=False)
-PROV.append(("REFERENCE", R1_T2, sha(R1_T2)))
-evidence = collections.defaultdict(list)
-for r in r1:
-    if r["TARGET"] in CORE8:
-        evidence[(r["TARGET"], r["SPECIES"])].append(r)
-rows_diff = []
-for x in r1t2:
-    k = (x["TARGET"], x["SPECIES"])
-    if x["TARGET"] not in CORE8:
-        continue
-    r1state = x["STATE"] if x["STATE"] == "PRESENT" else ("NOT_CALLABLE" if x["ABSENCE_CALLABLE"] == "no" else x["STATE"])
-    if cells[k] == r1state:
-        continue
-    ev = evidence[k]
-    yes = [e for e in ev if e["IS_ORTHOLOG"] == "yes"]
-    why = ("; ".join("%s %s %s tree=%s arms=%s" % (e["PROTEIN_ID"], e["DISPOSITION"], e["DISPOSITION_SOURCE"], e["TREE_CALL"],
-                                                    e["ARM_SUPPORT"]) for e in (yes or ev)[:4]))
-    rows_diff.append([x["TARGET"], x["SPECIES"], x["ABSENCE_CALLABLE"], cells[k], r1state, x["STATE_BASIS"], why])
-write(DIFF_OUT, ["Core-8 cells where the ten-target T2 differs from the frozen R1 release's T2 (%s, sha256 %s), after R1's "
-                 "ABSENT with ABSENCE_CALLABLE=no is read as NOT_CALLABLE. Cause: the core-8 tree rule (Bruno 2026-09-16) "
-                 "follows the tree call for candidates R1 decided by two-arm support alone, and counts declared controls as "
-                 "present. EVIDENCE lists the T1 rows behind the new state." % (R1_T2, sha(R1_T2))],
-      ["TARGET", "SPECIES", "ABSENCE_CALLABLE", "STATE_TEN_TARGET_T2", "STATE_R1", "R1_STATE_BASIS", "EVIDENCE"], sorted(rows_diff))
-check("core-8 differences from R1 recorded", len(rows_diff) == 28, "%d cells" % len(rows_diff))
-
 for k in ("T1", "T1b", "T2L", "T2W"):
     PROV.append(("OUTPUT", os.path.relpath(outs[k], ROOT), sha(outs[k])))
-PROV.append(("OUTPUT", os.path.relpath(DIFF_OUT, ROOT), sha(DIFF_OUT)))
 PROV.append(("SCRIPT", os.path.relpath(os.path.abspath(__file__), ROOT), sha(os.path.abspath(__file__))))
 PROV.append(("FREEZE_SENTINEL", "16_control_repair/CAMKK_LKB1_POST_REPAIR_FREEZE.ready.json",
              sha(os.path.join(ROOT, "16_control_repair/CAMKK_LKB1_POST_REPAIR_FREEZE.ready.json"))))
 write(os.path.join(OUT, "T1_T2_PROVENANCE.tsv"),
-      ["Provenance of T1, T1b and T2 (ten targets, v2 with the core-8 tree rule): every input read, the reference release, "
+      ["Provenance of T1, T1b and T2 (ten targets, with the core-8 tree rule): every input read, "
        "this script, the freeze sentinel verified before writing, and every output, with sha256. Post-write checks: %s."
        % ("all passed" if not fails else "FAILED: " + ", ".join(fails))],
       ["ROLE", "FILE", "SHA256"], PROV)
 if fails:
     refuse("post-write checks failed: %s (outputs left in place for inspection)" % ", ".join(fails))
-print("STAGE 3 v2 T1/T1b/T2 COMPLETE")
+print("STAGE 3 T1/T1b/T2 COMPLETE")

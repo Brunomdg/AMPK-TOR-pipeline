@@ -11,7 +11,6 @@
 #          `<species>.tsv.gate` (counts of agreement with the contaminant screen)
 # Tools:   Python 3 standard library and accessions.py; reads HMMER hmmsearch output; versions: see envs/
 # <<< deposit header
-# Ran as: rl_absence_research.py
 """Re-examine every absence against the genome-wide profile search run without score thresholds, and
 report both bit-score statistics.
 
@@ -21,28 +20,24 @@ a control may not recover itself; accessions are normalised the same way on both
 absence of a signal is evidence only where the sensitivity of that signal is known; and a method that
 gives no opinion is never a vote against.
 
-This is the second version of the script. Three problems of the first version, found on review on
-10 September 2026, are corrected here:
+Three rules decide how the scores are read:
 
-  1. Scores were floored at zero. Version 1 started each side (the target-pole and the contaminant-pole
-     profiles) at 0.0 and only raised it, so a genuine negative bit score that arrived after the
-     opposite side had created the entry was discarded, and the call depended on the order of lines in
-     the domain table (domtbl). The contaminant screen starts from minus infinity and has a NO_SCORES
-     state; both disagreements with the screen in version 1 came from this. Each side now starts as
-     None, and NO_SCORES exists.
-  2. The accession normalisation was wrong. Version 1 used a bare `.split("||")[-1]`. The project uses
-     one normalisation, accessions.normalise, because on 'Trypanosoma_vivax||TvY486_0303830:mRNA-p1'
-     three different hand-written rules give three different keys. Version 1's rule dropped
-     Trypanosoma vivax, Monocystis agilis and Heliospora caprellae from the agreement check with the
-     screen, and with them 26 of the screen's 2,726 rows; the check then reported 2,698 of 2,700
-     against a denominator it had itself narrowed. This version imports accessions, and the
-     denominator of the check is every row of the screen.
-  3. One statistic was wrong for at least one target. Version 1 read only the full-sequence score
-     (domtbl field 8). That score sums every repeat hit, and the project had already measured it to be
-     useless for the LST8 profile KOG0315: the per-target threshold pilot found 0% recall at a 1%
-     false-positive rate from the sequence score alone and no sequence-score cut-off at any
-     false-positive rate, and only the best-domain score separates. Both statistics are now written
-     for each side, and neither is called the answer.
+  1. Scores are not floored at zero. Each side (the target-pole and the contaminant-pole profiles)
+     starts as None, and NO_SCORES exists, matching the contaminant screen, which starts from minus
+     infinity and has that state. Starting each side at 0.0 and only raising it discards a genuine
+     negative bit score that arrives after the opposite side has created the entry, and makes the call
+     depend on the order of lines in the domain table (domtbl).
+  2. The accession normalisation is accessions.normalise, the project's one normalisation, because on
+     'Trypanosoma_vivax||TvY486_0303830:mRNA-p1' three different hand-written rules give three
+     different keys. A bare `.split("||")[-1]` drops Trypanosoma vivax, Monocystis agilis and
+     Heliospora caprellae from the agreement check with the screen, and with them 26 of the screen's
+     2,726 rows, leaving the check to report 2,698 of 2,700 against a denominator it has itself
+     narrowed. The denominator of the check is every row of the screen.
+  3. Both statistics are written for each side, and neither is called the answer. The full-sequence
+     score (domtbl field 8) sums every repeat hit and is useless for the LST8 profile KOG0315: the
+     per-target threshold pilot found 0% recall at a 1% false-positive rate from the sequence score
+     alone and no sequence-score cut-off at any false-positive rate, and only the best-domain score
+     separates.
 
 It also adds what the winner-take-all screen could not see. A rule that reads one protein per species
 cannot see a gene split across two accessions: each half scores low, and the absence is confirmed by

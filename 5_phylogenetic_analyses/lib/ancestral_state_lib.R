@@ -8,7 +8,6 @@
 # Tools:   R with ape, corHMM, phangorn and phytools attached by the caller; R 4.5.3, ape 5.8.1, corHMM 2.8,
 #          phangorn 2.12.1 and phytools 2.5.2 in the ms210_phase2 environment (noted on 9 September 2026)
 # <<< deposit header
-# Ran as: rl_rm_asr_lib.R
 ## Shared functions for the count of independent losses of each component (rl_rm_asr.R) and for the per-edge
 ## reconstruction used by the replacement analysis and the co-transition analysis (rl_rm_q0_asr.R).
 ##
@@ -35,12 +34,12 @@
 ## This file defines functions only. It loads no data, writes nothing, and expects ape, corHMM, phangorn and
 ## phytools to have been attached by the caller.
 
-## ---- copied from rl_rm_asr.R (version of 2026-09-09, md5 f8f359b24918098ad64c5eb9edd77a17), then corrected ----
-## First correction (ambiguity code). The earlier code wrote an ambiguous tip as "1&2". The traits carry the
-## observed states "0" and "1", and corHMM numbers observed labels from 1, so "1&2" asked for ambiguity between
-## the second state and a third state that does not exist. Because "0" means present here, no ambiguous tip
-## (for example one in a proteome where absence cannot be assessed) could be present, and a phantom third state
-## was fitted. "0&1" is the intended flat prior over the two observed states and gives the same likelihood as "?".
+## ---- ancestral-state helpers ----
+## Ambiguity code. An ambiguous tip is written "0&1", the flat prior over the two observed states, which gives
+## the same likelihood as "?". The traits carry the observed states "0" and "1", and corHMM numbers observed
+## labels from 1, so "1&2" would ask for ambiguity between the second state and a third state that does not
+## exist; because "0" means present here, no ambiguous tip (for example one in a proteome where absence cannot
+## be assessed) could then be present, and a phantom third state would be fitted.
 tipstate <- function(p1) ifelse(p1 == 1, "1", ifelse(p1 == 0, "0", "0&1"))
 is_amb   <- function(s) s == "0&1"
 

@@ -12,7 +12,6 @@
 # Tools:   HMMER hmmsearch (busco6 environment; --max -E 1e5 --domE 1e5); Python 3 standard library and the
 #          project modules `control_declaration` and `targets`; versions: see envs/
 # <<< deposit header
-# Ran as: rl_threshold_pilot_pertarget.py
 """Threshold pilot by target: every target measured against its own positives and negatives.
 
 Why this exists. rl_threshold_pilot.py sets POS = {"POSITIVE_AMPK"}: it scored all 229 models
@@ -112,10 +111,10 @@ def load_decoys():
                 parts = line[1:].strip().split("__")
                 acc = norm(parts[-1]); neg[acc].add(t)
                 sp.setdefault(acc, parts[1] if len(parts) > 2 else "")
-                # One copy per accession. An earlier version guarded the dictionary key but not
-                # the appending of sequence lines, so a protein that is a decoy for k targets had
-                # its residues concatenated k times: human titin reached 215,946 residues across
-                # six pools and hmmsearch stopped at its 100,000-residue limit. Where the search
+                # One copy per accession: guard both the dictionary key and the appending of
+                # sequence lines, or a protein that is a decoy for k targets has its residues
+                # concatenated k times, as human titin would at 215,946 residues across six
+                # pools, past the 100,000-residue limit at which hmmsearch stops. Where the search
                 # does not stop, a concatenated sequence also scores too high, because the
                 # full-sequence bit score sums every domain hit.
                 take = acc not in seq

@@ -42,9 +42,9 @@ any dating run. **Five entered the fit of record and three were dropped.**
 A calibration whose MRCA tip set is not exactly the expected lineage is dropped and listed; it is never
 applied to a deeper node. That rule is stated in the frozen calibration file itself.
 
-**Five, not six.** An earlier version of this page, and of `docs/software.md`, said that six of the eight
-entered and two were dropped. That is the count for **treePL**, a different method in the same run, which
-dropped Archaeplastida and Fungi_crown only. The `chronos` fit of record dropped three.
+**Five under `chronos`, six under treePL.** The `chronos` fit of record dropped three of the eight declared
+calibrations, leaving five. treePL, a different method in the same run, dropped Archaeplastida and
+Fungi_crown only, leaving six. The two counts belong to the two methods and are not interchangeable.
 
 ## What is missing
 

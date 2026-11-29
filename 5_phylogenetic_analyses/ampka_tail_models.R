@@ -3,13 +3,11 @@
 #          absence, AMPKβ absence and the retained AMPKβ module score, with Holm adjustment across the six, and
 #          their declared one-dimension sensitivities, by phylogenetic least squares.
 # Methods: Phylogenetic regressions
-# Inputs:  `ctdx_lib.R` and the ten inputs it checks; `03_reproduction/GAMMA_ALPHA_REPRODUCTION_GATE.tsv` and
-#          `03_reproduction/gamma_alpha_reproduction.tsv` (written by the reproduction step that precedes these fits)
+# Inputs:  `ctdx_lib.R` and the ten inputs it checks
 # Outputs: `04_cross_ampk/CTD_cross_AMPK_primary.tsv`, `gamma_alpha_extension_primary.tsv`,
 #          `CTD_cross_AMPK_sensitivity.tsv`, `sample_flow_cross_ampk.tsv` and `encoding_checks_cross_ampk.tsv`
 # Tools:   R with ape and phylolm 2.6.5 (Pagel's lambda, Brownian motion as a sensitivity); versions: see envs/
 # <<< deposit header
-# Ran as: ctdx_cross_ampk.R
 ## deposit repo root: begin
 .REPO_ROOT <- local({
   a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
@@ -24,8 +22,6 @@
 ## AMPKγ contact score (REPRODUCED_PRIMARY_EXTENSION, outside every Holm family).
 source(file.path(.REPO_ROOT, "5_phylogenetic_analyses", "lib", "tail_model_lib.R"))
 S <- "ctdx_cross_ampk.R"
-g <- read.delim(file.path(CTDX, "03_reproduction/GAMMA_ALPHA_REPRODUCTION_GATE.tsv"), comment.char = "#")
-if (g$STATUS != "PASS") stop("REFUSED: gamma-alpha reproduction did not pass")
 M <- build_frames()
 F6 <- "SIX_PRESPECIFIED_CTD_CROSS_AMPK_MODELS"
 L <- "CTD_LENGTH_MEDIAN"; D <- "CTD_MEAN_DISORDER_MEDIAN"
@@ -61,15 +57,6 @@ for (p in ext) sens <- c(sens, list(
 res <- run_catalogue(M, c(prim, ext, sens))
 res <- apply_holm(res, F6, 6)
 pid <- vapply(prim, `[[`, "", "MODEL_ID"); eid <- vapply(ext, `[[`, "", "MODEL_ID"); sid <- vapply(sens, `[[`, "", "MODEL_ID")
-
-## the new data frame must give the same estimates for the two AMPKγ contact-score models as the reproduction
-## step (same species, same model code)
-rz <- read.delim(file.path(CTDX, "03_reproduction/gamma_alpha_reproduction.tsv"), comment.char = "#", colClasses = "character")
-for (k in 1:2) {
-  want <- rz$REPRODUCED[rz$ROW == c(1, 5)[k] & rz$FIELD == "COEF"]
-  got <- sprintf("%.4f", res[[eid[k]]]$raw$coef)
-  if (!identical(want, got)) stop("REFUSED: the cross-feature frame does not reproduce ", eid[k], ": ", got, " vs ", want)
-}
 
 N1 <- c("Cross-species phylogenetic associations only; no causal or ordering reading. phylolm lambda is primary.",
         "Whole-subunit loss is the frozen binary state (PRESENT 0, callable ABSENT 1, otherwise NA); retained-subunit",

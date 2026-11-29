@@ -11,11 +11,9 @@
 # Tools:   Python 3 with numpy, Biopython and pyKVFinder 0.9.5 (the p68_kvf environment); versions: see
 #          environment/
 # <<< deposit header
-# Ran as: p45b_colabfold_analysis.py
 # It carried no header in the first deposit because the measurement scripts verified its checksum before
 # loading it. That check is gone, so it is documented like every other file. The planning documents its notes
 # below cite (PLAN.md and the three LITERATURE_BASIS files) are not part of this deposit.
-# Ran as: p45b_colabfold_analysis.py
 ## New code for the old ColabFold + Fpocket analysis, step b (analysis). Design (PLAN.md row 18; NOCODE_LITERATURE_BASIS.md,
 ## ColabFold + Fpocket): sites = gamma residues within 5 A of each AMP in 2V8Q (rat gamma1, chain E), numbered on canonical
 ## human gamma1 (P54619); site 1 = the AMP whose site overlaps the ten official site-1 contacts. Per model (25 per query):

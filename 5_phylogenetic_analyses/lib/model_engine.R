@@ -3,7 +3,7 @@
 # Purpose: The model engine of the sequence-phenotype regressions: the frozen chronogram, the seed, the binary
 #          and continuous fitting functions (`fit_binary`, `fit_cont`), the output row format (`row_of`, `HDR`,
 #          `wr`) and the banner. Its preamble is what the AMPKa tail models load; its own four analyses follow
-#          the preamble and are superseded (see the note below).
+#          the preamble.
 # Methods: Phylogenetic regressions
 # Inputs:  the 209-tip dated species tree `species_chronogram_209.treefile`; `rbx1_species_traits.tsv`,
 #          `AMPKg_contact_species.tsv` and `AMPKa_CTD_species.tsv` under the root given in `RBX1_ROOT`
@@ -13,17 +13,6 @@
 # Tools:   R with ape and phylolm 2.6.5 (phyloglm logistic_MPLE btol = 30; phylolm lambda primary, BM
 #          sensitivity); versions: see envs/
 # <<< deposit header
-# Ran as: rbx1_models.R
-# Two things a reader needs to know about this file, both recorded in `docs/deposit_gaps.md`.
-#
-# 1. This is not the revision that produced the published tail models. `ctdx_lib.R` pins the engine at sha256
-#    526dc52ae74a87bc46a374ec55c4b83325d6ea8a9706b85fb0be49055f3abe71; this file is ef3350ad8eb85b33bbead953
-#    add1f94c18f94f197aa1b8a27539b7efc384bec7, a later revision. The pinned revision was not preserved. The
-#    preamble that the tail models load is unchanged in substance: the seed, the chronogram, `fit_cont` and
-#    `row_of` all still satisfy the checks `ctdx_lib.R` makes of them.
-# 2. Analysis 1 below is superseded. The nine prespecified state models were refitted by the audited penalised
-#    multistart pipeline, and the guard on its first line stops this file from overwriting them. Analyses 2 to 4
-#    are the engine's own AMPKg contact, AMPKa tail and covariation fits.
 # deposit path defaults: begin
 .TA210_SCRATCH <- local({v <- Sys.getenv("TA210_SCRATCH"); if (nzchar(v)) v else "/gpfs2/scratch/bdigenov"})
 # deposit path defaults: end

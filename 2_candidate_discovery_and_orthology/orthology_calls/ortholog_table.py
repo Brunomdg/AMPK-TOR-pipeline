@@ -11,7 +11,6 @@
 #          primary (gene-collapsed) track also FINAL_ORTHOLOG_TABLE.tsv and FINAL_ORTHOLOGS.tsv
 # Tools:   Python 3 (standard library); versions: see envs/
 # <<< deposit header
-# Ran as: rl_final_ortholog_table.py
 """The final ortholog table: every candidate hit, with the non-orthologs removed.
 
 The aim is a trustworthy ortholog table per target across 210 eukaryotic proteomes.
@@ -97,11 +96,8 @@ ARM = os.path.join(RPT, "14_arm_rule_calls.tsv")
 ARM_RULE = (os.environ.get("ARM_RULE") or "R66").strip()
 if ARM_RULE not in ("R66", "none"):
     sys.exit("REFUSED: ARM_RULE=%s is not R66 or none" % ARM_RULE)
-# The output name carries the tree track, because both tracks used to write this
-# one path and whichever ran last determined the final table (on 9 September 2026
-# the boundary track wrote it at 01:21, the gene-collapsed track at 07:29 and the
-# boundary track again at 08:22). A checksum taken of that file would only have
-# fixed one arbitrary moment of a race.
+# The output name carries the tree track, so that the two tracks write to two
+# paths and neither can determine the other's final table by running last.
 #
 # The unsuffixed name is the gene-collapsed copy, and that follows from the methods
 # rather than being a choice: a proteome with more than one sequence per gene has

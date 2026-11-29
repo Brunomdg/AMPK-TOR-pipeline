@@ -10,21 +10,16 @@
 # Tools:   Python 3 (standard library); the two check scripts run with Python 3.12 of the ms210_phase2
 #          environment [env record]
 # <<< deposit header
-# Ran as: rbx1_lib.py
-## Shared library of this chain, as rerun on 16 September 2026 on the ten-target ortholog set: the ortholog table
-## had changed, so the AMPKα C-terminal and AMPKγ pocket measurements were recomputed and the earlier values set
-## aside. The functions are those of the earlier version of this library, so the other scripts of the chain run
-## unchanged against it. Three things differ:
+## Shared library of this chain, on the ten-target ortholog set, carrying the AMPKα C-terminal and AMPKγ pocket
+## measurements. Three things fix what it reads and writes:
 ##   1. Inputs. The ortholog copies come from `T1b_orthologs_retained.tsv` (the retained orthologs of the ten
-##      targets) and the species states from `T2_presence_long.tsv`, not from the earlier twenty-target tables.
+##      targets) and the species states from `T2_presence_long.tsv`.
 ##   2. Input check. `verify_freezes()` runs two check scripts, which confirm that the CAMKK and LKB1 calls are
 ##      final and that the combined ortholog table was built from their current versions, and it requires both
 ##      input tables to have their expected SHA-256.
-##   3. Outputs. Every output is written under the root of this rerun. The earlier result folders (the
-##      twenty-target tables, the baseline, the earlier publication tables, the main project folder and the
-##      earlier run of this chain) are read-only, and a write that resolves into any of them stops the script.
-## Two columns that the earlier ortholog table carried and the current one does not are derived here by the rules
-## used for the earlier table:
+##   3. Outputs. Every output is written under this chain's own root. The other result folders are read-only,
+##      and a write that resolves into any of them stops the script.
+## Two columns that the ortholog table does not carry are derived here:
 ##   DECISION_SOURCE: `CURATION` (a positive control declared before the analysis) becomes `DECLARED_POSITIVE`;
 ##                    `TREE` (the call was made from the gene tree) and `R66` (the gene tree was ambiguous and at
 ##                    least one method of each search arm nominated the candidate) are kept as they are.

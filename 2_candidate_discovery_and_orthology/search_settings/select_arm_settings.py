@@ -14,7 +14,6 @@
 # Tools:   Python 3 standard library; reads OrthoFinder and SonicParanoid results without running them;
 #          versions: see envs/
 # <<< deposit header
-# Ran as: rl_arm1_selection.py
 """Choose the OrthoFinder and SonicParanoid settings of the orthology arm, per target.
 
 The criterion was written before any of the clusterings it judges existed (this
@@ -280,10 +279,7 @@ def negative_controls():
     # refused is a binding control, or one held out for any other reason
     # (`CURATION_*`, `CORPUS_*`, `TRUNCATED_*`, `POSSIBLE_DUPLICATE_*`, gamma-type
     # paralog), appearing as a negative that a method is charged for.
-    # The check is per target (since 9 September 2026). It used to compare each
-    # target's negatives with the controls of every target. For the default eight
-    # targets the outcome is the same (the global check passed, so the per-target
-    # one does too, and the pools are unchanged). The per-target form is needed
+    # The check is per target. The per-target form is needed
     # for the searches for replacement candidates, whose contaminant side is made
     # of the original target's binding controls: an AMPKalpha control is a
     # declared SPECIFIC negative of MARK, and refusing it would refuse the

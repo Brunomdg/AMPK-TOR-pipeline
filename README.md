@@ -43,8 +43,6 @@ orthology scripts share; each stage that has its own helpers keeps them in its o
   screen, the AMPKβ reference and scoring rule, the structures behind the AMPKγ AMP-contact positions, and
   the three input variants of the site 1 score.
 - `docs/dating_gap.md` states the one step that cannot be reproduced from this repository.
-- `docs/deposit_gaps.md` states the other limits of the deposit, including the one script that is not the
-  revision which produced the published fits.
 - `docs/external_runs.md` explains what the `external_runs/` folders are and what they are not.
 - `environment/` holds the complete package lists of the software environments and their creation commands.
 
@@ -68,8 +66,6 @@ AMPKγ-dependent results were carried forward on the updated inputs. The reruns 
 The scripts are the versions that produced the results.
 - Each begins with a header giving its purpose, the Materials and Methods subsection it serves, its inputs,
   outputs and programs.
-- Each gives the name it ran under on a `Ran as:` line, so that cluster logs and output folders can still be
-  traced to it.
 - Comments were rewritten in plain language.
 - Absolute paths were replaced by variables whose defaults are the original paths. Run without those
   variables set, a script reads and writes where it did.

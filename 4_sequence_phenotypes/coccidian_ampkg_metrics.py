@@ -5,14 +5,13 @@
 # Methods: Sequence phenotypes of the present subunits
 # Inputs:  a JSON configuration file (first argument) naming the output folder, the number of copies and the input
 #          tables: per-copy AMPKγ table, per-position residues, InterPro domain coordinates, per-site structure
-#          summaries, the check of the residue correspondence, taxonomy, species states, agreement with the earlier
-#          residue calls, and (after the rescue) the correspondence check for the two rescued Eimeria copies
+#          summaries, the check of the residue correspondence, taxonomy, species states, and the correspondence
+#          check for the two rescued Eimeria copies
 # Outputs: `METRICS_PER_COPY.tsv`, `LOSS_PATTERN_APICOMPLEXA.tsv`, `CONCORDANCE_PER_COPY.tsv`, `GROUP_COMPARISONS.tsv`,
 #          `ANALYSIS_SUMMARY.json` (with the SHA-256 of every input); measurements summarised in Supplementary
 #          Table S15
 # Tools:   Python 3 with pandas, NumPy and SciPy (scipy.stats.mannwhitneyu); versions: see envs/
 # <<< deposit header
-# Ran as: build_degeneration_metrics.py
 """Descriptive measurements of the coccidian AMPKγ copies: extraction from existing tables and summary statistics.
 
 No new alignment, refit or model. All inputs are existing tables, and the SHA-256 checksum of each is written to
@@ -33,7 +32,7 @@ TS = CFG['ts']
 N_COPIES = int(CFG['n_copies']); N_POS = N_COPIES * 60
 COHORT_EXTRA = dict(CFG.get('cohort_extra', {}))
 SRC = {k: Path(v) for k, v in CFG['inputs'].items()}
-assert set(SRC) - {'register_extension'} == {'copy_analysis', 'position_source', 'domain_coords', 'site_summaries', 'phase1_validation', 'taxonomy', 'presence_long', 'legacy_reproduction'}
+assert set(SRC) - {'register_extension'} == {'copy_analysis', 'position_source', 'domain_coords', 'site_summaries', 'phase1_validation', 'taxonomy', 'presence_long'}
 
 def sha256(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -48,7 +47,6 @@ sites = pd.read_csv(SRC['site_summaries'], sep='\t')
 val = pd.read_csv(SRC['phase1_validation'], sep='\t')
 tax = pd.read_csv(SRC['taxonomy'], sep='\t', dtype=str)
 t2 = pd.read_csv(SRC['presence_long'], sep='\t', comment='#')
-leg = pd.read_csv(SRC['legacy_reproduction'], sep='\t', comment='#')
 
 assert len(copies) == N_COPIES, len(copies)
 assert len(pos) == N_POS, len(pos)
@@ -100,20 +98,6 @@ stru = sites.groupby('QUERY').agg(
 )
 copies = copies.merge(stru, on='QUERY', how='left')
 
-# ---- Agreement of each copy with the earlier residue calls (input `legacy_reproduction`), in four categories ----
-def leg_cat(r):
-    if r['PAIRWISE_MATCHES_LEGACY'] == 'yes' and r['JOINT_MATCHES_LEGACY'] == 'yes':
-        return 'AGREE_BOTH'
-    if r['PAIRWISE_MATCHES_LEGACY'] == 'yes':
-        return 'AGREE_PAIRWISE_ONLY'
-    if r['JOINT_MATCHES_LEGACY'] == 'yes':
-        return 'AGREE_JOINT_ONLY'
-    return 'DISAGREE_BOTH'
-leg['LEGACY_AGREEMENT_CATEGORY'] = leg.apply(leg_cat, axis=1)
-legacy_counts = leg['LEGACY_AGREEMENT_CATEGORY'].value_counts().to_dict()
-copies = copies.merge(leg[['SPECIES', 'PROTEIN_ID', 'LEGACY_AGREEMENT_CATEGORY']],
-                      on=['SPECIES', 'PROTEIN_ID'], how='left')
-
 # ---- Percentile ranks among all copies: the percentage of the other copies with a strictly lower value ----
 for col, out in [('CBS_NONCONTACT_IDENTITY', f'IDENTITY_PERCENTILE_IN_{N_COPIES}'),
                  ('MIN_PLDDT_MEDIAN_PERCOPY', f'PLDDT_PERCENTILE_IN_{N_COPIES}')]:
@@ -128,8 +112,7 @@ METRIC_COLS = ['QUERY', 'SPECIES', 'PROTEIN_ID', 'COCCIDIAN', 'APICOMPLEXAN', 'F
                'PAIRWISE_JOINT_IDENTICAL_SITE1',
                'N_CBS_EVIDENCE_HITS', 'OBSERVED_CBS_UNION_LENGTH', 'OBSERVED_CBS_UNION_FRACTION',
                'STRUCT_N_SITES', 'MIN_PLDDT_MEDIAN_PERCOPY', f'PLDDT_PERCENTILE_IN_{N_COPIES}',
-               'RMSD_MEDIAN_PERCOPY', 'ORIGINAL_GATE_PASS_MIN', 'ORIGINAL_GATE_PASS_SITES',
-               'LEGACY_AGREEMENT_CATEGORY']
+               'RMSD_MEDIAN_PERCOPY', 'ORIGINAL_GATE_PASS_MIN', 'ORIGINAL_GATE_PASS_SITES']
 met = copies[METRIC_COLS].sort_values(['COCCIDIAN', 'SPECIES'], ascending=[False, True])
 met.to_csv(OUT / 'METRICS_PER_COPY.tsv', sep='\t', index=False)
 assert len(met) == N_COPIES
@@ -180,8 +163,7 @@ conc = copies[copies['COCCIDIAN']].copy()
 conc = conc.merge(val_rate, left_on='SPECIES', right_index=True, how='left')
 CONC_COLS = ['QUERY', 'SPECIES', 'PROTEIN_ID',
              'SITE1_PW_JOINT_SAME_OBSERVED_AA', 'PAIRWISE_JOINT_IDENTICAL_SITE1',
-             'PHASE1_REPRODUCED', 'PHASE1_N', 'PHASE1_REPRODUCTION_RATE',
-             'LEGACY_AGREEMENT_CATEGORY']
+             'PHASE1_REPRODUCED', 'PHASE1_N', 'PHASE1_REPRODUCTION_RATE']
 # From 23 September 2026: whether the residue register reproduces for the two rescued Eimeria copies, measured in
 # the 20-sequence extension of the fixed 18-sequence alignment, with a table layout declared in advance.
 if 'register_extension' in SRC:
@@ -243,8 +225,6 @@ for m in ['CBS_NONCONTACT_IDENTITY', 'OBSERVED_CBS_UNION_FRACTION', 'MIN_PLDDT_M
 nonapi_g = g[~g['SPECIES'].isin(api_species)]
 summary = {
     'TS': TS,
-    'legacy_agreement_counts': legacy_counts,
-    'legacy_rows': len(leg),
     't2_gamma_states_all210': g['STATE'].value_counts().to_dict(),
     't2_gamma_states_apicomplexa41': g[g['SPECIES'].isin(api_species)]['STATE'].value_counts().to_dict(),
     't2_gamma_states_nonapicomplexa169': nonapi_g['STATE'].value_counts().to_dict(),
@@ -259,12 +239,11 @@ summary = {
                               'OBSERVED_CBS_UNION_FRACTION', 'MIN_PLDDT_MEDIAN_PERCOPY', f'PLDDT_PERCENTILE_IN_{N_COPIES}',
                               'RMSD_MEDIAN_PERCOPY', 'AMP_CONTACT_SCORE_SITE1_PAIRWISE',
                               'SITE1_PW_JOINT_SAME_OBSERVED_AA', 'N_CBS_EVIDENCE_HITS', 'FULL_LENGTH',
-                              'ORIGINAL_GATE_PASS_MIN', 'LEGACY_AGREEMENT_CATEGORY']].to_dict('records'),
+                              'ORIGINAL_GATE_PASS_MIN']].to_dict('records'),
     'group_comparisons': rows,
     'input_hashes': INPUT_HASHES,
 }
 (OUT / 'ANALYSIS_SUMMARY.json').write_text(json.dumps(summary, indent=2, default=str))
-print('legacy agreement:', legacy_counts)
 print('other apicomplexan copies:', len(other_api), sorted(other_api['SPECIES'].unique()))
 print('t2 apicomplexa:', summary['t2_gamma_states_apicomplexa41'])
 print('eimeria:', summary['eimeria_absent'], 'cyclospora:', summary['cyclospora_state'])

@@ -7,7 +7,6 @@
 # Outputs: <target>_subtree_calls<suffix>.tsv, <target>_subtree_summary<suffix>.tsv, and <target>_contaminants<suffix>.tsv when the tree carries boundary markers
 # Tools:   Python 3 with DendroPy (versions: see envs/)
 # <<< deposit header
-# Ran as: rl_phylo_subtree.py
 """The gene-tree clade criterion of van Dam et al. (2011), anchored on the curated
 positive controls, and the per-tip contaminant call made on the same tree.
 
@@ -608,13 +607,12 @@ def main():
         print("  VANDAM_SUBTREE: UNCONSTRAINED -- no boundary marker in this tree, "
               "so nothing is excluded and NO contaminant can be called.")
 
-    # The clade-based writer of contaminant calls was removed, not merely
-    # superseded. It wrote to the same file name as the per-tip call above and,
-    # running after it, silently overwrote that result with its own. It is gone
-    # rather than renamed, because a second file of contaminant calls invites the
-    # wrong one being quoted. VANDAM_SUBTREE is still computed and printed above
-    # as a diagnostic of whether the family can be separated as a clade at all; it
-    # is not a call.
+    # There is no clade-based writer of contaminant calls. A second writer would
+    # share the file name of the per-tip call above and, running after it, would
+    # silently overwrite that result, and a second file of contaminant calls
+    # invites the wrong one being quoted. VANDAM_SUBTREE is computed and printed
+    # above as a diagnostic of whether the family can be separated as a clade at
+    # all; it is not a call.
 
     # ---- Why tips fall outside the control clade, measured before the two-by-two
     # table against the screen is read.
@@ -628,14 +626,14 @@ def main():
     # are ciliates (Stentor x11, Paramecium x7, Ichthyophthirius, Oxytricha,
     # Pseudocohnilembus, Stylonychia, both Tetrahymena), and none of the 14
     # binding controls is a ciliate. The withheld Tetrahymena control falls
-    # outside with its own clade, which was once scored as a recovery miss. On
-    # LST8 the outside set is parabasalids, diplomonads, red algae and
-    # cryptophytes, including both withheld Giardia controls.
+    # outside with its own clade. On LST8 the outside set is parabasalids,
+    # diplomonads, red algae and cryptophytes, including both withheld Giardia
+    # controls.
     #
-    # An earlier version labelled the outside column "screen may be too
-    # permissive" unconditionally. That is a false inference whenever the outside
-    # set is simply an unsampled clade, so the interpretation now depends on the
-    # measurement below.
+    # The outside column is not labelled "screen may be too permissive"
+    # unconditionally. That is a false inference whenever the outside set is
+    # simply an unsampled clade, so the interpretation depends on the measurement
+    # below.
     ctrl_sp = {spof.get(a) for a in ctrl} - {None, ""}
     out_tips = accs - cc_side
     out_sp = {spof.get(a) for a in out_tips} - {None, ""}

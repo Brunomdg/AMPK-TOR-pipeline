@@ -13,7 +13,6 @@
 # Tools:   Python 3 standard library and the project modules `select_arm_settings` and `targets`; reads
 #          OrthoFinder and SonicParanoid results without running them; versions: see envs/
 # <<< deposit header
-# Ran as: rl_arm1_all_settings.py
 # Step 2 of method 1, and the step `rl_r59_union_optimum.py` reads: that script solves the joint choice over the
 # frontier enumerated here and stops with "Run rl_arm1_all_settings.py first" if this output is absent.
 # deposit path defaults: begin
@@ -54,17 +53,14 @@ least one OTHER control of the same target. This is why cover cannot be read off
 the member files: a control-sharing rule's member list holds the PARTNERS of the
 controls and excludes the controls themselves, so intersecting it with the control
 set answers ~0 by construction -- measured on the sweep members: 3 controls listed
-where 42 are recovered. That mistake has been made in this project before and is
-not repeated here.
+where 42 are recovered.
 
-COST IS DECLARED NEGATIVES ADMITTED, NOT EVERY CALL. An earlier version defined
-cost as members minus the target's own controls -- every protein called that was
-not already a declared control. That makes an UNDECLARED TRUE ORTHOLOG, the thing
-this project exists to find, count as cost, so the cheapest setting is the one
-that finds nothing: seven Arm 1 cells came back emitting zero members at cost
-zero. Cost is now the declared decoys and adjudicated negative controls the
-setting admits -- the false positives we can actually name. Finding an ortholog
-costs nothing.
+COST IS DECLARED NEGATIVES ADMITTED, NOT EVERY CALL. Cost is the declared decoys
+and adjudicated negative controls the setting admits -- the false positives we can
+actually name. Finding an ortholog costs nothing. Counting every call that is not
+already a declared control would make an UNDECLARED TRUE ORTHOLOG, the thing this
+project exists to find, count as cost, so the cheapest setting would be the one
+that finds nothing.
 
 N_CALLED is carried separately, because it is not a cost but a PLAUSIBILITY
 CHECK: a family expected at one copy per genome, with a ceiling of five, cannot
@@ -136,13 +132,12 @@ def rows(p):
 
 
 def load_controls():
-    """The binding set, twice. `allc` was formerly EVERY declared row.
+    """The binding set, twice.
 
-    Leave-one-out cover computed against every declared row asks each setting to
-    recover controls the declaration has held out -- including, after the
-    2026-09-07 curation, rows adjudicated as the wrong protein. It also ignored
-    R59_CONTROL_SUBSET entirely. Both callers now get the binding set, which is
-    the only set the project asserts ARE the target.
+    Both callers get the binding set, which is the only set the project asserts
+    ARE the target. Leave-one-out cover computed against every declared row would
+    ask each setting to recover controls the declaration has held out, including
+    rows adjudicated as the wrong protein, and would ignore R59_CONTROL_SUBSET.
     """
     binding, label = A.binding_controls()
     binding = {t: set(binding.get(t, ())) for t in TARGETS}

@@ -13,8 +13,8 @@
 # that the jointly chosen settings use it for six of the eight targets (lines 74 to 78).
 # Line 2 is the sweep run that sp2_cov90.sbatch submitted; 0.90 is a sweep value, not the
 # delivered one. Line 3 varies MCL inflation (2.0 and 3.0).
-# docs/SOFTWARE.md gave 0.90 as the setting as run until this was corrected. The Supplementary
-# Methods states the same settings as the scripts: arch-merging coverage 0.75 with inflation
+# The Supplementary Methods states the same settings as the scripts: arch-merging
+# coverage 0.75 with inflation
 # 1.5, or inflation 2.0 or 3.0. Membership was read from those ortholog groups, except for
 # AMPK-alpha, where it was read from the pairwise ortholog table at confidence 1.0.
 

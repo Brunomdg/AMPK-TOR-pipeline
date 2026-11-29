@@ -59,7 +59,7 @@ interrupted gene-tree searches.
 ## Programs, by step of the Materials and Methods
 
 The headings below are the steps of the analysis. They are not one to one with the eight subsections of the
-Supplementary Methods; `docs/code_map.md`, section 5, gives that mapping, and `external_runs/` is organised
+Supplementary Methods; `docs/code_map.md`, section 4, gives that mapping, and `external_runs/` is organised
 by it.
 
 ### Proteomes and the species tree
@@ -86,7 +86,7 @@ by it.
 | MCL | 22.282 (with OrthoFinder), 14.137 (with SonicParanoid) | env | called by OrthoFinder, SonicParanoid and KinOrtho |
 | HMMER | 3.4 (Aug 2023) | log, env, probe, script | genome-wide search of all 210 proteomes against the profile panel: `hmmsearch --tblout <tbl> --domtblout <domtbl> -E 1e5 --domE 1e5 --max --cpu 8 <panel_v2.hmm> <proteome.faa>`. Every per-species output carries its own `# Version: 3.4 (Aug 2023)` header and the complete option-settings line, so the version and the settings are recorded per run, not inferred. The ceilings and `--max` also appear at the call site in `score_cuts_per_target.py` (line 180). `hmmbuild` for the contaminant-family profiles. `phmmer` in the genome-grade re-examination |
 | BLAST+ (`rpsblast`, `makeprofiledb`) | 2.17.0 | env, probe | `makeprofiledb` over every profile of CDD 3.21, then `rpsblast -evalue 0.01 -outfmt '6 qseqid sseqid bitscore evalue qstart qend'` |
-| InterProScan | 5.78-109.0 | probe, script | `interproscan.sh -i <input.faa> -f TSV -appl Pfam,PANTHER,SMART`. The version is also pinned in the job scripts themselves, which set the install directory to `interproscan-5.78-109.0`. The installation no longer exists; its outputs remain |
+| InterProScan | 5.78-109.0 | probe, script | `interproscan.sh -i <input.faa> -f TSV -appl Pfam,PANTHER,SMART`. The version is also pinned in the job scripts themselves, which set the install directory to `interproscan-5.78-109.0` |
 | FastTree | 2.2.0 | env | the MAFFT and FastTree tree method of the earlier candidate build |
 
 ### Orthology calls
@@ -154,8 +154,6 @@ record needs a word of explanation.
   `DEFAULT_NETWORK = 'V3'` in `metapredict/parameters.py`, so the release default applied.
 - **HyPhy 2.5.101** rests on the job script's banner and the environment record; the GARD log itself prints
   only the analysis version, which is a property of GARD rather than of HyPhy.
-- **InterProScan's installation no longer exists.** Its outputs remain, and the version is pinned in two
-  places that do survive: the software check and the install directory named in the job scripts.
 
 ## The clade assignment
 

@@ -9,10 +9,8 @@
 # Outputs: none of its own; the two calling scripts write through `write_tsv()`
 # Tools:   R with ape and phylolm 2.6.5; versions: see environment/
 # <<< deposit header
-# Ran as: ctdx_lib.R
 # It carried no header in the first deposit because other scripts verified its checksum. Those checks are
 # gone, so it is documented like every other file.
-# Ran as: ctdx_lib.R
 ## deposit repo root: begin
 .REPO_ROOT <- local({
   a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])

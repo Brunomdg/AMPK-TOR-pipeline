@@ -13,7 +13,6 @@
 # Tools:   metapredict 3.0.2 (version checked at start); MAFFT 7.526 [env record] from the orthofinder3
 #          environment (--globalpair --maxiterate 1000); Python 3; versions: see envs/
 # <<< deposit header
-# Ran as: rbx1_alpha.py
 ## Job x2 of this chain, AMPKα branch. Repeats the original AMPKα C-terminal measurement (folder `P03_actd`) on
 ## every accepted AMPKα ortholog copy: the length C-terminal of the residue homologous to canonical PRKAA1 residue
 ## 290 (residue 305 of the anchor NP_996790.3), and the metapredict disorder over that region. Runs in the
@@ -33,7 +32,7 @@ ANCHOR_BOUNDARY = 305            # canonical 290 (E) = anchor 305 (E), fixed in 
 COV_FROM, COV_TO = 285, 325      # coverage window of the original analysis, in anchor numbering
 COV_MIN = 10                     # original rule: fewer than ten non-gap query residues in the window leave the anchor unplaced
 HUMAN_CTD_EXPECTED = 269         # C-terminal length of both human references (checks F1 and F2 of the original analysis)
-LEGACY_EXPANSION_LEN = 300       # expansion length of the original analysis, used here only to label an observed extension
+EXTENSION_LEN = 300              # the length at or above which a C-terminal extension is called observed
 SANITISE = {"U": "C", "B": "N", "Z": "Q", "J": "L", "O": "K"}
 STANDARD = set("ACDEFGHIKLMNPQRSTVWY")
 
@@ -135,14 +134,11 @@ def main():
         grade = m.get("DATA_GRADE", "G" if key in (ANCHOR, CANON) else "-")
         if grade == "G":
             cstat = "CALLABLE" if callable_anchor == "yes" else "ANCHOR_NOT_CALLABLE"
-        elif callable_anchor == "yes" and len(ctd) >= LEGACY_EXPANSION_LEN:
+        elif callable_anchor == "yes" and len(ctd) >= EXTENSION_LEN:
             cstat = "POSITIVE_EXTENSION_ONLY"
         else:
             cstat = "C_TERMINUS_UNRESOLVED"
         dk = dom.get(tuple(key.split("|", 1))) if "|" in key else None
-        legacy = "NA"
-        if callable_anchor == "yes" and ds:
-            legacy = "EXPANDED" if (len(ctd) >= LEGACY_EXPANSION_LEN and statistics.mean(ds) >= 0.50) else "NOT_EXPANDED"
         rows.append([m.get("TARGET", "REFERENCE"), key.split("|")[0], key.split("|")[-1], m.get("SEQUENCE_SHA256", "-"),
                      m.get("DECISION_SOURCE", "-"), m.get("MODEL_SENSITIVE", "-"), src, grade,
                      m.get("N_ORTHOLOG_COPIES_IN_SPECIES", "-"), len(raw), pos, anchor_state, cov, callable_anchor,
@@ -150,7 +146,7 @@ def main():
                      ("%.4f" % statistics.mean(ds)) if ds else "NA",
                      ("%.4f" % statistics.median(ds)) if ds else "NA",
                      ("%.4f" % (sum(1 for v in ds if v > 0.5) / float(len(ds)))) if ds else "NA",
-                     best if ds else "NA", len(ds), nns, cstat, legacy,
+                     best if ds else "NA", len(ds), nns, cstat,
                      (len(raw) - dk[1]) if dk else "NA", ("%.2g" % dk[0]) if dk else "NA", dk[2] if dk else "-"])
         if callable_anchor == "yes" and key in copies:
             for i, v in enumerate(ds):
@@ -161,16 +157,15 @@ def main():
            "DATA_GRADE", "N_ORTHOLOG_COPIES_IN_SPECIES", "PROTEIN_LENGTH", "ANCHOR_QUERY_POSITION", "ANCHOR_STATE",
            "ANCHOR_WINDOW_COVERAGE", "ANCHOR_CALLABLE", "CTD_LENGTH", "CTD_MEAN_DISORDER", "CTD_MEDIAN_DISORDER",
            "CTD_FRACTION_DISORDER_GT_0_5", "CTD_LONGEST_DISORDER_RUN_GT_0_5", "N_CTD_RESIDUES_SCORED",
-           "N_NONSTANDARD_SUBSTITUTED", "CTD_SEQUENCE_STATUS", "LEGACY_EXPANSION_CALL", "CTD_LENGTH_DOMAIN_END",
+           "N_NONSTANDARD_SUBSTITUTED", "CTD_SEQUENCE_STATUS", "CTD_LENGTH_DOMAIN_END",
            "PKINASE_I_EVALUE", "PKINASE_MODEL"]
     L.write("04_ampka_ctd/AMPKa_CTD_copy.tsv", hdr, rows, script=SELF,
             notes=["Primary CTD is residues C-terminal of the homolog of canonical PRKAA1-290 (anchor %s residue %d)." % (ANCHOR, ANCHOR_BOUNDARY),
                    "CTD_LENGTH_DOMAIN_END is the sensitivity definition from the frozen Pkinase envelope end and never replaces it.",
                    "CTD_SEQUENCE_STATUS: genome-derived records read CALLABLE; transcriptome-derived records cannot be",
                    "FULL_LENGTH_CONFIRMED because the frozen source metadata carry no per-protein completeness, so they read",
-                   "POSITIVE_EXTENSION_ONLY (an extension of at least %d residues is observed) or C_TERMINUS_UNRESOLVED," % LEGACY_EXPANSION_LEN,
+                   "POSITIVE_EXTENSION_ONLY (an extension of at least %d residues is observed) or C_TERMINUS_UNRESOLVED," % EXTENSION_LEN,
                    "and only genome-derived records enter the primary CTD length comparisons.",
-                   "LEGACY_EXPANSION_CALL replicates the frozen rule and is a secondary replication variable only.",
                    "The last two rows are the human anchor and canonical references, kept as the numbering gate.",
                    "MAFFT: " + cmd + " | metapredict " + meta.__version__])
     L.write("04_ampka_ctd/AMPKa_CTD_disorder_long.tsv",

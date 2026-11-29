@@ -18,7 +18,6 @@
 #          `call_vocabulary`, `targets`, `evidence_roots` and `join`; reads the output of OrthoFinder,
 #          SonicParanoid, HMMER, CDD and InterProScan without running them; versions: see envs/
 # <<< deposit header
-# Ran as: rl_per_method_report.py
 """Per-method ortholog calls derived from raw method output, for 8 targets in 210 species.
 
 Five methods in two independent arms, each method reporting only for itself:
@@ -137,8 +136,8 @@ PILOT = ROOT + "/06_calibration_and_checks/THRESHOLD_PILOT_PERTARGET.tsv"
 # Jointly chosen settings. These are not evidence: they are solved settings,
 # produced by `rl_r59_union_optimum.py` from the same raw sources that this script
 # reads. One row per target and method; the union over a target's rows is what
-# recovers every declared control. The earlier per-method settings (each method
-# required to recover every control alone) are superseded and no longer read.
+# recovers every declared control. Per-method settings, each method required to
+# recover every control alone, are not read.
 R59_SETTINGS = _r59(ROOT + "/07_findings/R59_union_settings.tsv")
 PANEL = ROOT + "/02_reference_data/hmmer_panel/PANEL_DECLARATION_v2.tsv"
 NCBI_CUT = CONCORD + "/bitscore_specific.txt"            # reference only
@@ -459,14 +458,13 @@ def r59_settings():
     set, and that is correct: the union over the target's rows is what must
     recover every control.
 
-    Why the earlier per-method settings are no longer read. They required each
-    method to reach every control alone, which misreads the requirement on the
-    union as a requirement on each method. That forced every method to loosen
-    until it caught the single most divergent control by itself: InterProScan
-    for AMPKα ended at IPS:SMART SM00220, the generic serine/threonine kinase
-    domain, calling 57,468 proteins, 274 per species for a family expected at
-    one to three copies. That rule was replaced by the joint choice, and this
-    function is why the code no longer applies it either.
+    Why per-method settings are not read. Requiring each method to reach every
+    control alone misreads the requirement on the union as a requirement on each
+    method. It forces every method to loosen until it catches the single most
+    divergent control by itself: InterProScan for AMPKα lands at IPS:SMART
+    SM00220, the generic serine/threonine kinase domain, calling 57,468 proteins,
+    274 per species for a family expected at one to three copies. The joint choice
+    is what this function applies instead.
     """
     out = {}
     if not os.path.exists(R59_SETTINGS):
@@ -633,9 +631,9 @@ def emit(path, banner, header, body):
 
 
 # ------------------ step 1a  orthology-arm calls (OrthoFinder and SonicParanoid)
-# The joint selection. The earlier per-target FLOOR/SELECT file is superseded: it
-# chose each orthology method in isolation under a per-method floor on control
-# recovery, which no longer applies now that the floor is tested at the union.
+# The joint selection. A per-target FLOOR/SELECT file is not read: it chooses each
+# orthology method in isolation under a per-method floor on control recovery, and
+# the floor is tested at the union.
 ARM1_SEL = os.environ.get("ARM1_SEL") or (
     _r59(ROOT + "/07_findings/R59_arm1_selected.tsv", must_exist=False))
 PW_MEMBERS = ROOT + "/07_findings/sonic_pairwise_members.tsv"
@@ -1335,8 +1333,8 @@ def control_group_concentration(percall, binding):
 def near_vacuous_statement(lines, percall):
     """The plain statement for every method and target, with no threshold anywhere.
 
-    An earlier version limited this to `size >= 5000 and nctl == tot`. Both parts
-    were wrong: 5000 was an invented cutoff, and the equality silently left out
+    No threshold selects the rows. A rule such as `size >= 5000 and nctl == tot`
+    rests on an invented cutoff, and its equality silently leaves out
     SonicParanoid's AMPKα group (19,867 proteins, the least informative group in
     the table) only because it holds 41 of 42 controls rather than 42. A
     selection rule here would be the same fault that Verification 10 exists to
@@ -1413,13 +1411,12 @@ def cdd_lst8_abstention(role, cand, r57_in_force=False):
 
     The joint choice of settings can overturn this. The abstention rests on a
     premise, that no CDD signature is specific enough to call, and the joint
-    solve tests that premise over CDD's whole parameter space. Under the
-    superseded per-method rule, which made CDD reach all 25 LST8 controls alone,
-    the answer was KOG0315 at 73.7 bits: looser than the 83.3 bits the curation
-    had already rejected, calling 22,791 proteins, 108 per species. The curation
-    was right and that rule was wrong. Under the joint choice, CDD is responsible
-    only for the controls that the union does not obtain more cheaply elsewhere,
-    so it can sit at a far stricter cut and still contribute.
+    solve tests that premise over CDD's whole parameter space. A per-method rule
+    making CDD reach all 25 LST8 controls alone answers KOG0315 at 73.7 bits:
+    looser than the 83.3 bits the curation rejected, calling 22,791 proteins, 108
+    per species. Under the joint choice, CDD is responsible only for the controls
+    that the union does not obtain more cheaply elsewhere, so it can sit at a far
+    stricter cut and still contribute.
 
     When a jointly chosen setting is in force for CDD on LST8 (the argument
     `r57_in_force`, despite its name), this function writes nothing: abstention
@@ -1445,7 +1442,7 @@ def cdd_lst8_abstention(role, cand, r57_in_force=False):
         overturned = (
             "CDD/LST8 abstention NOT APPLIED this run: R59 put a setting in "
             "force for CDD on LST8, so CDD has a verdict. The "
-            "curated premise it rested on is recorded and superseded, not "
+            "curated premise it rested on is recorded and overridden, not "
             "deleted -- premise was: %s" % reason)
         say("  " + overturned)
         LOG.append("  " + overturned)

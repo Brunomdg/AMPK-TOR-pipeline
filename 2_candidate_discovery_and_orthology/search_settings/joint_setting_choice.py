@@ -17,7 +17,6 @@
 #          `evidence_roots`; reads HMMER, CDD, InterProScan, OrthoFinder and SonicParanoid output without
 #          running them; versions: see envs/
 # <<< deposit header
-# Ran as: rl_r59_union_optimum.py
 """The joint optimum of the search settings, chosen at the union of all methods.
 
     choose one setting s_i per method
@@ -55,10 +54,10 @@ useless. The score is now
 
 and the search maximises it.
 
-Calling nothing scores zero, so silence is no longer optimal and does not have
-to be forbidden by a separate rule. Coverage is part of the objective rather
-than an added tie-break, and the two things a method can do, find a true
-ortholog or call a look-alike, are weighed against each other directly.
+Calling nothing scores zero, so silence is not optimal and does not have to be
+forbidden by a separate rule. Coverage is part of the objective rather than an
+added tie-break, and the two things a method can do, find a true ortholog or
+call a look-alike, are weighed against each other directly.
 
 The exchange rate is 1:1, and that is a declared position, not a default. One
 decoy called cancels one control recovered. A setting recovering 30 controls
@@ -94,12 +93,11 @@ with InterProScan): the first fixes the cuts from the controls and scores the
 declared negatives, the second counts the total calls for the ceiling test.
 
 The search is over methods, not arms. All five are optimised on the same
-footing: OrthoFinder and SonicParanoid alongside HMMER, CDD and InterProScan. An
-earlier version kept the orthology methods at their FLOOR/SELECT setting instead
-of searching them, and the consequence was immediate: every target's remaining
-cost came from the orthology methods, TOR's OrthoFinder cell alone contributing
-1,593 of its 1,941 non-targets. Searched properly, OrthoFinder reaches full
-control cover for TOR at a cost of 184.
+footing: OrthoFinder and SonicParanoid alongside HMMER, CDD and InterProScan.
+Holding the orthology methods at their FLOOR/SELECT setting instead of searching
+them puts every target's remaining cost in those methods, with TOR's OrthoFinder
+cell alone contributing 1,593 of its 1,941 non-targets. Searched, OrthoFinder
+reaches full control cover for TOR at a cost of 184.
 
 Every setting on disk is a candidate. For OrthoFinder: the clusterings at
 inflation 1.2, 1.5, 2.0 and 3.0, the original orthofinder_full clustering, and
@@ -561,13 +559,11 @@ def solve(controls, frontiers, base_cover, base_cost, skip=frozenset()):
     # pruning would have the same fault.
     states = {base_cover: (base_cost, 0, ())}
     for inst in INSTRUMENTS:
-        # No empty option. Under the earlier cost-only objective a method could
-        # score best by calling nothing, and seven cells did exactly that. The
-        # score removes that incentive at the root (a setting that finds nothing
-        # scores zero, and any setting recovering a control with no decoys beats
-        # it), so silence no longer has to be forbidden. The empty option is left
-        # out all the same: a method with no setting for a target is a fact to
-        # report, not a free choice.
+        # No empty option. The score removes the incentive to call nothing at the
+        # root: a setting that finds nothing scores zero, and any setting
+        # recovering a control with no decoys beats it, so silence does not have to
+        # be forbidden. The empty option is left out all the same: a method with no
+        # setting for a target is a fact to report, not a free choice.
         opts = frontiers.get(inst)
         if not opts:
             if inst in skip:
@@ -650,10 +646,8 @@ def load_frontier_cache(allc):
         inst = (r.get("INSTRUMENT") or "").strip()
         setting = (r.get("SETTING") or "").strip()
         # The frontier file names this column COST_DECLARED_NEG; the cover file
-        # names it COST. Reading only "COST" here got an empty string and failed
-        # on int(""), so `R59_REUSE_FRONTIER=1` was broken from the renaming of the
-        # column until this fix; it went unnoticed because the option must be
-        # asked for and rl_resolve_v5.sbatch unsets it. Either name is accepted.
+        # names it COST. Either name is accepted: reading only one of them gets an
+        # empty string and fails on int(""), which breaks `R59_REUSE_FRONTIER=1`.
         cost = ((r.get("COST_DECLARED_NEG") or r.get("COST") or "").strip())
         if not cost:
             raise SystemExit(
@@ -693,16 +687,11 @@ def load_frontier_cache(allc):
 def main():
     # The control set is the set of controls in use, not every declared row.
     #
-    # This once read the declared-control table directly, with no REVIEW filter,
-    # so it solved against all 247 declared rows whatever had been held out. Two
-    # consequences, both seen in one job before the fault was caught: rows that
-    # the curation had contested were still required as controls, and
-    # `R59_CONTROL_SUBSET` had no effect at all (the setA and setB tasks produced
-    # byte-identical output, because neither read the set it had been given).
-    #
-    # `binding_controls()` is the single definition, already used by every
-    # earlier script, and it is where the subset is applied. A second reading of
-    # the table must not be reintroduced here.
+    # `binding_controls()` is the single definition, used by every script in the
+    # chain, and it is where the subset is applied. The declared-control table
+    # must not be read directly here: read with no REVIEW filter it solves against
+    # all 247 declared rows whatever has been held out, which requires rows the
+    # curation has contested and leaves `R59_CONTROL_SUBSET` with no effect.
     allc_d, label = A.binding_controls()
     allc = {t: frozenset(allc_d.get(t, ())) for t in TARGETS}
     empty = [t for t in TARGETS if not allc[t]]
@@ -851,9 +840,8 @@ def report(allc, front, pruned, cached=False):
             inst, setting, cut, cut2, ncall, c, ncov = meta
             # HMMER carries two cuts, because the report requires both a sequence
             # score and a domain score, so cut2 is CUT_DOM there; for CDD and
-            # InterProScan it is the score kind. An earlier version dropped this
-            # field, which would have given the report a sequence cut with no
-            # domain cut and silently weakened the rule.
+            # InterProScan it is the score kind. Dropping this field would give the
+            # report a sequence cut with no domain cut and silently weaken the rule.
             md.append("| %s | %d | %d | %s | `%s` | %s | %d | %d | %.2f |"
                       % (t, len(allc[t]), len(cov & allc[t]), inst, setting,
                          ("%s / %s" % (cut, cut2)) if inst == "hmmer" else cut,

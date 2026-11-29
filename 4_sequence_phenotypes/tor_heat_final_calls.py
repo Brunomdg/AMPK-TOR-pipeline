@@ -12,7 +12,6 @@
 # Outputs: `TOR_HEAT_FINAL_CALLS.tsv` (all 246 copies); `CONTROL_CALIBRATION.json`
 # Tools:   Python 3 with pandas; versions: see envs/
 # <<< deposit header
-# Ran as: resolve_heat_final.py
 """
 resolve_heat_final.py: final two-state HEAT calls (present or absent) for the 204 TOR proteins that the
 signature and structural screens left unresolved.
@@ -155,7 +154,7 @@ def main():
     # copies whose source annotation is marked partial in the second-round source table
     partial_ids = set(cds.loc[cds.SOURCE_ANNOTATION_PARTIAL.str.upper() == "TRUE", "COPY_ID"]) \
         if "SOURCE_ANNOTATION_PARTIAL" in cds.columns else set()
-    if not partial_ids:  # if the table marks none, use the eight copies previously identified as partial
+    if not partial_ids:  # if the table marks none, use the eight copies the upstream step identifies as partial
         partial_ids = {"TOR0006", "TOR0091", "TOR0131", "TOR0166",
                        "TOR0187", "TOR0206", "TOR0207", "TOR0209"}
 

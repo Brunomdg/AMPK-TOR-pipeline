@@ -7,7 +7,7 @@
 # Outputs:  the InterPro annotation table of the domain arm
 # <<< deposit header
 
-# The installation no longer exists; its outputs remain. The same annotations are read
-# again by the TOR HEAT screens (see ../sm4_sequence_phenotypes/).
+# The same annotations are read again by the TOR HEAT screens
+# (see ../sm4_sequence_phenotypes/).
 
 interproscan.sh -f TSV -appl Pfam,PANTHER,SMART

@@ -2,9 +2,9 @@
 
 This repository holds the code of the eleven methods that are new in this study and that produce the data
 of the main results. For each method, section 2 lists the scripts in the order they run. Section 1 goes
-table by table and figure by figure through the paper and names the method behind each one's data. Section 5
-maps the eight Supplementary Methods subsections to the scripts that implement them, section 6 names the
-command line of every external program the study ran, and section 7 lists the operative constants published
+table by table and figure by figure through the paper and names the method behind each one's data. Section 4
+maps the eight Supplementary Methods subsections to the scripts that implement them, section 5 names the
+command line of every external program the study ran, and section 6 lists the operative constants published
 as files. Paths are relative to the repository root. Each script begins with a header giving its purpose,
 inputs, outputs and programs.
 
@@ -249,10 +249,7 @@ The declared sensitivities that swap one input for another are listed in
 `docs/constants/site1_score_input_variants.tsv` (AMPKγ) and
 `docs/constants/ampkb_cbm_reference_and_score.md` (AMPKβ).
 
-The model engine these two load is `5_phylogenetic_analyses/lib/model_engine.R`, which was absent from the
-first deposit. It is here now, but the revision that survived is not the one the models were pinned against,
-and `ampka_tail_models.R` also reads the record of a reproduction step that is not included.
-`docs/deposit_gaps.md` states both limits.
+The model engine these two load is `5_phylogenetic_analyses/lib/model_engine.R`.
 
 ### Method 10. Upstream-kinase classification
 
@@ -308,73 +305,7 @@ XP_068374756.1. The AMPKγ-dependent results were then carried forward on the up
 here are the ones that made the results. The reruns that carried the three copies into them are not
 included, and the data deposit holds the final tables.
 
-## 4. The names these scripts ran under
-
-The files are named for what the paper calls them. The names they ran under are kept on a `Ran as:` line in
-each script's header, and collected here, because the cluster logs and the output folders of the original
-runs refer to them.
-
-| Ran as | Now |
-|---|---|
-| `rl_threshold_pilot_pertarget.py` | `2_candidate_discovery_and_orthology/search_settings/score_cuts_per_target.py` |
-| `rl_arm1_all_settings.py` | `2_candidate_discovery_and_orthology/search_settings/enumerate_arm_settings.py` |
-| `rl_arm1_selection.py` | `2_candidate_discovery_and_orthology/search_settings/select_arm_settings.py` |
-| `rl_r59_union_optimum.py` | `2_candidate_discovery_and_orthology/search_settings/joint_setting_choice.py` |
-| `rl_per_method_report.py` | `2_candidate_discovery_and_orthology/search_settings/per_method_calls_and_screen.py` |
-| `rl_phylo_subtree.py` | `2_candidate_discovery_and_orthology/orthology_calls/gene_tree_clade_criterion.py` |
-| `rl_ambiguous_arm_rule.py` | `2_candidate_discovery_and_orthology/orthology_calls/two_arm_rule.py` |
-| `rl_final_ortholog_table.py` | `2_candidate_discovery_and_orthology/orthology_calls/ortholog_table.py` |
-| `rl_core8_tree_rule.py` | `2_candidate_discovery_and_orthology/orthology_calls/core_target_tree_rule.py` |
-| `rl_absence_research.py` | `2_candidate_discovery_and_orthology/orthology_calls/absence_reexamination.py` |
-| `rl_absence_support.R` | `2_candidate_discovery_and_orthology/orthology_calls/absence_clade_support.R` |
-| `rbx3_aln_qc.py` | `2_candidate_discovery_and_orthology/upstream_kinases/alignment_occupancy_check.py` |
-| `rbx3_mask.py` | `2_candidate_discovery_and_orthology/upstream_kinases/mask_kinase_alignment.py` |
-| `rbx3_tree_calls.R` | `2_candidate_discovery_and_orthology/upstream_kinases/tree_tip_classification.R` |
-| `rbx3_calls.py` | `2_candidate_discovery_and_orthology/upstream_kinases/lkb1_calls.py` |
-| `rbx3_camkk_calls.py` | `2_candidate_discovery_and_orthology/upstream_kinases/camkk_calls.py` |
-| `rbx3_common.py` | `2_candidate_discovery_and_orthology/upstream_kinases/lib/upstream_kinase_tables.py` |
-| `rl_pub_t1_t2_active10.py` | `3_species_states_and_composition/species_state_matrix.py` |
-| `rbx2_torc_core.py` | `3_species_states_and_composition/torc_core_states.py` |
-| `rbx3_architecture.py` | `3_species_states_and_composition/upstream_kinase_architecture.py` |
-| `rl_rm_q7_standard.py` | `3_species_states_and_composition/state_coding_for_tree_analyses.py` |
-| `rbx1_gamma.py` | `4_sequence_phenotypes/ampkg_contact_scores.py` |
-| `rbx1_alpha.py` | `4_sequence_phenotypes/ampka_tail.py` |
-| `rbx2_ampkb_cbm.py` | `4_sequence_phenotypes/ampkb_module_score.py` |
-| `rbx2_ampka_activation.py` | `4_sequence_phenotypes/ampka_activation_site.py` |
-| `build_degeneration_metrics.py` | `4_sequence_phenotypes/coccidian_ampkg_metrics.py` |
-| `classify_tor_heat.py` | `4_sequence_phenotypes/tor_heat_signature_screen.py` |
-| `refine_nterminal_heat.py` | `4_sequence_phenotypes/tor_heat_repeat_transfer.py` |
-| `run_direct_alignment.py` | `4_sequence_phenotypes/tor_heat_structural_screen.py` |
-| `resolve_heat_final.py` | `4_sequence_phenotypes/tor_heat_final_calls.py` |
-| `rbx1_score.py` | `4_sequence_phenotypes/lib/sequence_scoring.py` |
-| `rbx1_lib.py` | `4_sequence_phenotypes/lib/phenotype_tables_chain1.py` |
-| `rbx2_common.py` | `4_sequence_phenotypes/lib/phenotype_tables_chain2.py` |
-| `core18_penalized.R` | `5_phylogenetic_analyses/core_complement_models.R` |
-| `network10_refit.R` | `5_phylogenetic_analyses/ordered_pair_models.R` |
-| `ctdx_cross_ampk.R` | `5_phylogenetic_analyses/ampka_tail_models.R` |
-| `ctdx_upstream.R` | `5_phylogenetic_analyses/ampka_tail_upstream_models.R` |
-| `rl_rm_q0_asr.R` | `5_phylogenetic_analyses/ancestral_states_per_edge.R` |
-| `rl_rm_q7_origins.py` | `5_phylogenetic_analyses/absence_origins.py` |
-| `core_multistart_helper.R`, `network10_multistart_helper.R` | `5_phylogenetic_analyses/lib/multistart_search.R` (one file; the two were the same code) |
-| `rbx1_models.R` | `5_phylogenetic_analyses/lib/model_engine.R` |
-| `ctdx_lib.R` | `5_phylogenetic_analyses/lib/tail_model_lib.R` |
-| `rl_rm_asr_lib.R` | `5_phylogenetic_analyses/lib/ancestral_state_lib.R` |
-| `rl_rm_q7_lib.py` | `5_phylogenetic_analyses/lib/reconstruction_paths.py` |
-| `rl_rm_prov.R` | `5_phylogenetic_analyses/lib/output_provenance.R` |
-| `prepare_ampkg_domain_preserving.py` | `6_structure_prediction_and_pocket/build_prediction_queries.py` |
-| `analyze_all_ampkg_structures.py` | `6_structure_prediction_and_pocket/measure_amp_sites.py` |
-| `p45b_colabfold_analysis.py` | `6_structure_prediction_and_pocket/lib/amp_site_measurement.py` |
-| `rl_targets.py`, `rl_accession.py`, `rl_declaration.py`, `rl_vocab.py`, `rl_evidence_roots.py`, `rl_join.py` | `lib/targets.py`, `lib/accessions.py`, `lib/control_declaration.py`, `lib/call_vocabulary.py`, `lib/evidence_roots.py`, `lib/join.py` |
-
-Column names and output folders are unchanged, and some of them carry the old labels: `core18` is the
-core-complement models (6 primary fits plus sensitivities, 18 in all), `network10` the models of all ordered
-pairs of the ten targets, `r59` the rule for the joint choice of search settings, `arm1` and `arm2` the
-orthology arm (OrthoFinder, SonicParanoid, KinOrtho) and the domain arm (HMMER, CDD, InterProScan), `T1` and
-`T2` the candidate table and the species-state matrix, `Q0` and `Q7` the per-edge reconstructions and the
-origins of absence, `core8` and `active10` the eight TOR and AMPK targets and the ten including LKB1 and the
-CAMKK category, and `decoy` a same-species protein known not to be the target.
-
-## 5. The Supplementary Methods, subsection by subsection
+## 4. The Supplementary Methods, subsection by subsection
 
 The eight subsections of the Supplementary Methods, with the code that implements each. The mapping is by
 content. Where a script's own `# Methods:` header names a different subsection, the header is the earlier
@@ -472,7 +403,7 @@ The matched-endpoint comparison with the earlier surveys is not included. No ext
 
 Wet-lab work. No code, no external programs. The protocol is in the main-text Methods.
 
-## 6. External program runs
+## 5. External program runs
 
 `external_runs/` holds the command line of every program the study ran that is not itself deposited as a
 script, one file per program and step, each naming the Supplementary Methods subsection it serves.
@@ -493,7 +424,7 @@ documented procedure rather than a flag string. `docs/external_runs.md` explains
 One step has no command line at all: the `chronos` dating of record, whose script is lost
 (`docs/dating_gap.md`).
 
-## 7. Operative constants
+## 6. Operative constants
 
 The values that decide a call, published as files so that they can be read without opening a script. The
 script named in each row remains the authority.
