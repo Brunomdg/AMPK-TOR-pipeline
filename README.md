@@ -1,6 +1,6 @@
 # Code for "Divergence of TOR and AMPK regulators across 210 eukaryotes predicts a dispensable TOR in *Toxoplasma gondii*"
 
-Version 1.1.0
+Version 1.2.0
 
 Aditya Patwardhan<sup>1,#</sup>, Euwen Brennan<sup>1,#</sup>, Bruno Martorelli Di Genova<sup>1,*</sup>
 
