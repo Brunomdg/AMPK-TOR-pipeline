@@ -46,7 +46,7 @@
 ## Why per edge and not per count. The loss counts say how many times a component was lost; the replacement
 ## analysis asks, for each of those losses, what the candidate replacement was doing on the same edge and below
 ## it. That can be read only from the states at both ends of every edge on the same pruned tree, so the
-## functions of rl_rm_asr.R are reused through rl_rm_asr_lib.R (here its repaired copy) and the hardened states
+## functions of rl_rm_asr.R are reused through rl_rm_asr_lib.R and the hardened states
 ## are written out instead of being summed. The classification (REPLACEMENT_ABSENT_BEFORE, CO_LOSS_SAME_EDGE,
 ## CO_LOSS_DESCENDANT, REASSIGNMENT_COMPATIBLE) is made by rl_rm_q0_replacement.py --stage pairs, which reads
 ## the core and the replacement edge files of one coding and refuses unless their pruned trees are identical
@@ -82,7 +82,6 @@ ROOT <- Sys.getenv("PROJECT_ROOT",
 SCR  <- file.path(ROOT, "14_remodeling", "scripts")
 SELF <- file.path(.REPO_ROOT, "5_phylogenetic_analyses", "ancestral_states_per_edge.R")
 source(file.path(.REPO_ROOT, "5_phylogenetic_analyses", "lib", "output_provenance.R"))
-## The library is read from its repaired copy; rl_rm_prov.R, above, is unchanged and still read from SCR.
 source(file.path(.REPO_ROOT, "5_phylogenetic_analyses", "lib", "ancestral_state_lib.R"))
 CONCORD <- Sys.getenv("CONCORD_MS210", paste0(.TA210_SCRATCH, "/concord/ms210"))
 CH  <- file.path(CONCORD, "P04b_chronogram")

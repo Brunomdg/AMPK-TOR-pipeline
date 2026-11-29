@@ -21,10 +21,6 @@
 ## Why per-edge states. The replacement analysis classifies each edge on which a core component is lost by
 ## what a candidate replacement did on the same edge and below it, on the same pruned tree. It therefore needs
 ## the per-edge states behind the loss counts, produced by the same code and not by a re-implementation.
-## When the functions were first moved here, the move was checked by requiring that rl_rm_asr__refactored.R
-## (rl_rm_asr.R with these definitions replaced by a source() of this file, nothing else changed) write
-## ORIGIN_COUNTS.tsv with data rows identical to those of rl_rm_asr.R. The two corrections below were made
-## later, when the reconstructions were repaired, so results from this library differ from the original.
 ##
 ## Ambiguity. An ambiguous tip (coded 0.5) is written "0&1": a flat prior, kept in the likelihood with equal
 ## weight on both states and excluded from origin counts (fit_one codes such a tip NA and count_origins uses

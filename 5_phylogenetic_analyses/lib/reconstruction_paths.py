@@ -18,8 +18,8 @@ target. For each trait, the SOURCE_ASR column of STANDARD_vs_R37.tsv names the r
 `R37` reuses the reconstruction made for the replacement analysis under its second coding (files
 `Q0_replacement/asr/<Q0 name>__R37.*`); `STANDARD` reads the reconstruction made afresh under the
 standard coding (files `<T>_absent__STANDARD.*` in Q7_alltargets/asr). In the ten-target build every
-trait is reconstructed afresh. In this repaired copy, the folder for the standard coding can be
-redirected with the environment variable Q7_STANDARD_ASR. read_edges() checks, for either source,
+trait is reconstructed afresh. The folder for the standard coding can be redirected with the
+environment variable Q7_STANDARD_ASR. read_edges() checks, for either source,
 that the edge file was built from the per-species table it must cite (by md5) and that every block
 in it is listed in the blocks file.
 """
@@ -85,10 +85,9 @@ def sources():
             d, cod, ps = os.path.join(Q0D, "asr"), "R37", R37
             name = q0n
         elif src == "STANDARD":
-            ## Changed on 18 September 2026, for the standard coding only: Q7_STANDARD_ASR lets this
-            ## read the repaired reconstructions in 19_asr_repair/asr; when it is unset, the path is
-            ## as before. The branch above, for the second coding, is unchanged: those traits read
-            ## Q0_replacement/asr, which the repair did not rebuild.
+            ## The standard coding only: Q7_STANDARD_ASR redirects this to another reconstruction
+            ## folder, and unset it resolves to Q7_alltargets/asr. The branch above, for the second
+            ## coding, always reads Q0_replacement/asr.
             d = os.environ.get("Q7_STANDARD_ASR") or os.path.join(Q7D, "asr")
             cod, ps = "STANDARD", STANDARD
             name = t
