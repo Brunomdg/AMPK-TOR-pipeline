@@ -127,7 +127,7 @@ by it.
 | phytools | 2.5-2 | env | `fitPagel` and `fitMk` in the tests of correlated evolution and of loss direction |
 | windex, convevol | 2.1.0, 2.2.1 | env | Wheatsheaf index and Ct1 in the convergence tests |
 | HyPhy (GARD) | 2.5.101 | banner, env | amino acids: `gard --type amino-acid --model LG --rv GDD --rate-classes 4`; codons: `gard --type codon --code Universal --rv GDD --rate-classes 4` |
-| mvMORPH | 1.2.2 | sessionInfo (workstation) | the joint three-response model of Supplementary Table S38, run on the authors' workstation under R 4.6.1. The manuscript does not describe this model and rests no claim on it. The record is the workstation's own `sessionInfo()`; `environment/r_sessions.tsv` holds the cluster records only, all of them R 4.5.3, and carries no row for this run |
+| mvMORPH | 1.2.2 | sessionInfo (workstation) | the joint three-response model of Supplementary Table S40, run on the authors' workstation under R 4.6.1. The manuscript does not describe this model and rests no claim on it. The record is the workstation's own `sessionInfo()`; `environment/r_sessions.tsv` holds the cluster records only, all of them R 4.5.3, and carries no row for this run |
 | Python | 3.12 (`ms210_phase2`), 3.11 (`ms210`, `p68_*`) | env | the Python steps; standard library plus pandas, numpy and Biopython 1.88 |
 
 ## Online resources queried

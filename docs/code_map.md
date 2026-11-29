@@ -27,9 +27,9 @@ programs themselves still have to be installed to rerun a step.
 
 ## 1. Tables and figures
 
-**Numbering follows the manuscript**, which is authoritative. An earlier draft numbered the supplement
-differently, and this table was rebuilt against the submitted legends; a number here means what the
-manuscript's legend gives it, not what an earlier version of this file called it.
+**Numbering follows the manuscript**, which is authoritative. The two tables below are built against
+the submitted legends and the submitted workbook: a number here means what the manuscript's legend
+gives it.
 
 "Not included" means the code that built that object is not deposited, for the reasons listed above. The
 object itself is in the supplement; the data behind it are in the data deposit.
@@ -40,7 +40,7 @@ object itself is in the supplement; the data behind it are in the data deposit.
 |---|---|---|
 | Table 1 | Methods 3 and 4 | The other rows are not included: the residue-correspondence test, the genome-grade re-examination, the joint loss-direction fits and proteome completeness |
 | Figure 1 | Method 2 (the species-state matrix), with the measurements of method 5 | Supergroup shares are counts of that matrix |
-| Figure 2 | Methods 6 and 7, with the contact scores of method 5 | The plotted values were prepared by hand from the coccidian AMPKγ copy measurements (Table S4); the per-copy descriptive analyses are not included |
+| Figure 2 | Methods 6 and 7, with the contact scores of method 5 | The plotted values were prepared by hand from the coccidian AMPKγ copy measurements (Table S15); the per-copy descriptive analyses are not included |
 | Figure 3 | Method 4 | The HEAT-region fits against TORC partner loss are not included |
 | Figure 4 | Method 5, `ampka_activation_site.py` (activation-site residue), method 10 (the repertoire) and method 9 (the tail against the retained module) | |
 | Figure 5 | Method 8, `torc_core_states.py` and `core_complement_models.R` | |
@@ -53,69 +53,69 @@ object itself is in the supplement; the data behind it are in the data deposit.
 |---|---|---|
 | Table S1 | prevalence by target and supergroup | Methods 1 and 2 |
 | Table S2 | component composition by phylum | Methods 1 and 2 |
-| Table S3 | descriptive sequence comparisons and coverage | Built on method 5; the descriptive analyses of all copies are not included |
-| Table S4 | coccidian AMPKγ copy measurements | Method 6, `coccidian_ampkg_metrics.py` |
-| Table S5 | comparison with the earlier single-species scoring | Method 5, `ampkg_contact_scores.py`, which reproduces the original `gamma_pocket.tsv` site-1 scores under the primary procedure and reports every difference with its cause |
-| Table S6 | AMP-contact scores per copy | Method 5, `ampkg_contact_scores.py` (`AMPKg_contact_copy.tsv`) |
-| Table S7 | substitution rate against burial-matched positions | rate4site, run externally (`4_sequence_phenotypes/external_runs/rate4site.sh`); the 46 runs of the comparison against matched null sets are not included. The site 1 set only |
-| Table S8 | TOR HEAT architecture metrics | Method 4: `tor_heat_final_calls.py` for the per-copy call over all 246 accepted copies, on the repeat transfer of `tor_heat_repeat_transfer.py`. The filter to one tree-usable copy per species is applied in the figure, not here |
-| Table S9 | mapped length and identity per human HEAT repeat | Method 4, `tor_heat_repeat_transfer.py`, which transfers the 32 UniProt-annotated HEAT repeats of human mTOR (P42345) to every copy through the 246-copy alignment |
-| Table S10 | correlated evolution of the HEAT region and TORC partner loss | Not included; the 17 correlated-evolution fits on the dated tree, built on the HEAT calls of method 4 and the states of method 2 |
-| Table S11 | identity at TOR partner-contacting surfaces | Not included; built on method 4. The contact residues come from the experimental complexes PDB 6BCX (RAPTOR) and 6ZWM (RICTOR), not from this repository |
-| Table S12 | recombination screen | External program only (GARD; `5_phylogenetic_analyses/external_runs/hyphy_gard.sh`) |
-| Table S13 | component-state and sequence-feature models | Methods 8 and 9: `core_complement_models.R` with the TORC core states of `torc_core_states.py` for the component-state rows, and `ampka_tail_models.R` and `ampka_tail_upstream_models.R` for the AMPKγ contact, AMPKα tail and AMPKβ module rows, the site-set and alignment-procedure comparisons, and the cross-feature sensitivities. The mapping sensitivities are the declared predictor swaps (`docs/constants/site1_score_input_variants.tsv`) |
-| Table S14 | within- and between-clade decomposition | Not included; the post hoc decomposition of the method 9 fit of AMPKα tail length on the AMPKβ module score |
-| Table S15 | AMPKα copy measurements | Method 5, `ampka_tail.py` |
-| Table S16 | AMPKβ reference-position states | Method 5, `ampkb_module_score.py`, whose long table is one row per copy, position and alignment over the seven structural positions; the reference panel and the scoring rule are in `docs/constants/ampkb_cbm_reference_and_score.md`. The models fitted on those states are method 8 and method 9 |
-| Table S17 | component absence against subunit absence | Method 8, `core_complement_models.R`: the nine primary comparisons of TOR, RAPTOR or RICTOR absence with AMPK subunit absence, the same fits the manuscript also carries in Table S13. The species counts, odds ratios and the four-state table are not included |
-| Table S18 | all ordered comparisons | Method 8, `ordered_pair_models.R`: the 90 primary ordered comparisons and the sensitivity refits |
-| Table S19 | rate dependence between absences | Not included; Pagel's test of dependent against independent rates for all 45 unordered pairs on each of the 28 pruned trees, on the method 2 states |
-| Table S20 | candidate replacement comparisons | Not included; the candidate replacements |
-| Table S21 | reconstructed origins | Method 11, `absence_origins.py` |
-| Table S22 | reconstructed co-transitions | Built on method 11; the co-transition count is not included |
-| Table S23 | lifestyle models | Not included; the lifestyle models |
-| Table S24 | matched-endpoint comparison with earlier surveys | Not included; the comparison with earlier surveys |
-| Table S25 | gene-tree criterion by target | Method 2 (the criterion); its measured performance is not included |
-| Table S26 | basis of present cells per target | Built on method 2; not included |
-| Table S27 | present cells whose orthologs are all model sensitive | Built on method 2; not included |
-| Table S28 | every candidate and its orthology call | Methods 1 and 2, `species_state_matrix.py` (the candidate table) |
-| Table S29 | search methods by target | Method 1, `per_method_calls_and_screen.py` |
-| Table S30 | every LKB1 candidate | Not included; the LKB1 candidate screen |
-| Table S31 | orthology calls by line of evidence | Method 2, `ortholog_table.py`, with the two-arm rule of `two_arm_rule.py` |
-| Table S32 | proteome completeness | External programs (BUSCO, OMArk; `1_proteomes_taxonomy_species_tree/external_runs/`); their summary is not included |
-| Table S33 | species states | Method 2, `species_state_matrix.py` (the 210-species state matrix, with each species' clade label) |
-| Table S34 | AMP-contact calls per position | Method 5, `ampkg_contact_scores.py` (`AMPKg_contact_long.tsv`) |
-| Table S35 | AMP-contact reference positions | The frozen panel that method 5 reads (`AMPKg_contact_reference.tsv`, three site sets of ten positions each, in the data deposit). The positions are a 4.0 Å consensus over six crystal structures of the mammalian γ1 subunit, computed outside this repository; the six, the consensus and the numbering check are in `docs/constants/ampkg_amp_site_structures.md` |
-| Table S36 | per-species input and output for HEAT divergence against partner loss | Not included; the input and output of the test on methods 4 and 2 |
-| Table S37 | numerical estimates of the first additional block | Not included; the block of additional estimates |
-| Table S38 | joint three-response model | Not included; mvMORPH, run on the authors' workstation (`docs/software.md`) |
-| Table S39 | model comparison for loss with and without regain | Not included; the no-regain comparison |
-| Table S40 | broad-group comparisons | Not included |
-| Table S41 | descendant-minus-sister contrasts | Not included |
-| Table S42 | species-tree markers, supermatrix and topology checks | External programs only (DIAMOND, MAFFT, trimAl, IQ-TREE; `1_proteomes_taxonomy_species_tree/external_runs/`) |
-| Table S43 | divergence-time calibrations and the chronogram ensemble | External programs and the lost `chronos` script (`docs/dating_gap.md`); LSD2 and treePL command lines are deposited |
-| Table S44 | convergence statistics for the AMPKα tail phenotypes | Not included; the convergence tests. The packages are recorded in the `port68_R` environment (windex 2.1.0, convevol 2.2.1) |
+| Table S3 | every candidate sequence and its orthology call | Methods 1 and 2, `species_state_matrix.py` (the candidate table) |
+| Table S4 | search methods by target: settings, thresholds, control coverage and nominations | Method 1, `per_method_calls_and_screen.py` |
+| Table S5 | gene-tree criterion by target: settings and performance | Method 2 (the criterion); its measured performance is not included |
+| Table S6 | basis of the present cells, per target | Built on method 2; not included |
+| Table S7 | species states | Method 2, `species_state_matrix.py` (the 210-species state matrix, with each species' clade label) |
+| Table S8 | comparison with three earlier comparative surveys, per target | Not included; the comparison with earlier surveys |
+| Table S9 | AMPKα copy measurements | Method 5, `ampka_tail.py` |
+| Table S10 | descriptive sequence comparisons and their coverage | Built on method 5; the descriptive analyses of all copies are not included |
+| Table S11 | convergence statistics for the AMPKα tail phenotypes | Not included; the convergence tests. The packages are recorded in the `port68_R` environment (windex 2.1.0, convevol 2.2.1) |
+| Table S12 | AMPKβ reference-position states and the models fitted on them | Method 5, `ampkb_module_score.py`, whose long table is one row per copy, position and alignment over the seven structural positions; the reference panel and the scoring rule are in `docs/constants/ampkb_cbm_reference_and_score.md`. The models fitted on those states are method 8 and method 9 |
+| Table S13 | AMP-contact scores per AMPKγ copy | Method 5, `ampkg_contact_scores.py` (`AMPKg_contact_copy.tsv`) |
+| Table S14 | AMP-contact calls per position | Method 5, `ampkg_contact_scores.py` (`AMPKg_contact_long.tsv`) |
+| Table S15 | length and sequence measurements of every AMPKγ copy in the analysis set, with the coccidian cohort marked | Method 6, `coccidian_ampkg_metrics.py`. Sheet S15c carries the reproduction of the earlier single-species site-1 scoring, which is method 5, `ampkg_contact_scores.py`: it reproduces the original `gamma_pocket.tsv` scores under the primary procedure and reports every difference with its cause |
+| Table S16 | substitution rate at the ten site 1 AMP-contact positions against burial-matched positions | rate4site, run externally (`4_sequence_phenotypes/external_runs/rate4site.sh`); the 46 runs of the comparison against matched null sets are not included. The site 1 set only |
+| Table S17 | TOR N-terminal HEAT architecture metrics for each surveyed copy | Method 4: `tor_heat_final_calls.py` for the per-copy call over all 246 accepted copies, on the repeat transfer of `tor_heat_repeat_transfer.py`. The filter to one tree-usable copy per species is applied in the figure, not here |
+| Table S18 | mapped length and identity of each human reference HEAT repeat | Method 4, `tor_heat_repeat_transfer.py`, which transfers the 32 UniProt-annotated HEAT repeats of human mTOR (P42345) to every copy through the 246-copy alignment |
+| Table S19 | correlated evolution of the TOR N-terminal HEAT region and the loss of TORC partners | Not included; the 17 correlated-evolution fits on the dated tree, built on the HEAT calls of method 4 and the states of method 2 |
+| Table S20 | amino-acid identity at the TOR partner-contacting surfaces | Not included; built on method 4. The contact residues come from the experimental complexes PDB 6BCX (RAPTOR) and 6ZWM (RICTOR), not from this repository |
+| Table S21 | per-copy AMPKα activation-site calls | Method 5, `ampka_activation_site.py` |
+| Table S22 | component-state and sequence-feature model results and mapping sensitivities | Methods 8 and 9: `core_complement_models.R` with the TORC core states of `torc_core_states.py` for the component-state rows, and `ampka_tail_models.R` and `ampka_tail_upstream_models.R` for the AMPKγ contact, AMPKα tail and AMPKβ module rows, the site-set and alignment-procedure comparisons, and the cross-feature sensitivities. The mapping sensitivities are the declared predictor swaps (`docs/constants/site1_score_input_variants.tsv`) |
+| Table S23 | within- and between-clade decomposition of the AMPKβ module score effect on AMPKα tail length | Not included; the post hoc decomposition of the method 9 fit of AMPKα tail length on the AMPKβ module score |
+| Table S24 | component absence against subunit absence | Method 8, `core_complement_models.R`: the nine primary comparisons of TOR, RAPTOR or RICTOR absence with AMPK subunit absence, the same fits the manuscript also carries in Table S22. The species counts, odds ratios and the four-state table are not included |
+| Table S25 | all ordered comparisons of absence among the ten targets | Method 8, `ordered_pair_models.R`: the 90 primary ordered comparisons and the sensitivity refits |
+| Table S26 | rate dependence between the absences of pairs of targets | Not included; Pagel's test of dependent against independent rates for all 45 unordered pairs on each of the 28 pruned trees, on the method 2 states |
+| Table S27 | candidate replacement comparisons | Not included; the candidate replacements |
+| Table S28 | reconstructed origins of absence | Method 11, `absence_origins.py` |
+| Table S29 | reconstructed co-transitions between absences | Built on method 11; the co-transition count is not included |
+| Table S30 | lifestyle models | Not included; the lifestyle models |
+| Table S31 | present cells whose orthologs are all model sensitive | Built on method 2; not included |
+| Table S32 | proteome provenance and completeness | External programs (BUSCO, OMArk; `1_proteomes_taxonomy_species_tree/external_runs/`); their summary is not included |
+| Table S33 | model comparison for the loss of each target, with and without regain | Not included; the no-regain comparison |
+| Table S34 | orthology calls by line of evidence, per target | Method 2, `ortholog_table.py`, with the two-arm rule of `two_arm_rule.py` |
+| Table S35 | every LKB1 candidate and the evidence behind its call | Not included; the LKB1 candidate screen |
+| Table S36 | recombination screen of the TOR alignment | External program only (GARD; `5_phylogenetic_analyses/external_runs/hyphy_gard.sh`) |
+| Table S37 | the AMP-contact reference positions | The frozen panel that method 5 reads (`AMPKg_contact_reference.tsv`, three site sets of ten positions each, in the data deposit). The positions are a 4.0 Å consensus over six crystal structures of the mammalian γ1 subunit, computed outside this repository; the six, the consensus and the numbering check are in `docs/constants/ampkg_amp_site_structures.md` |
+| Table S38 | per-species input and continuous-model output for HEAT divergence against TOR partner loss | Not included; the input and output of the test on methods 4 and 2 |
+| Table S39 | numerical estimates of the first additional block, with their warnings | Not included; the block of additional estimates |
+| Table S40 | the joint three-response model: point estimates and diagnostics only | Not included; mvMORPH, run on the authors' workstation (`docs/software.md`) |
+| Table S41 | estimates for the broad-group comparisons under estimated phylogenetic signal and under Brownian motion | Not included |
+| Table S42 | descendant-minus-sister contrasts across reconstructed loss branches | Not included |
+| Table S43 | species-tree markers, supermatrix and topology checks | External programs only (DIAMOND, MAFFT, trimAl, IQ-TREE; `1_proteomes_taxonomy_species_tree/external_runs/`) |
+| Table S44 | divergence-time calibrations and the chronogram ensemble | External programs and the lost `chronos` script (`docs/dating_gap.md`); LSD2 and treePL command lines are deposited |
 
 ### Supplementary figures
 
 | Item | What the legend gives it | Data produced by |
 |---|---|---|
-| Figure S1 | repertoires across 37 clade blocks with the species tree | Method 2, with the species tree (`docs/software.md`) |
-| Figure S2 | contact-position evidence across all AMPKγ | Built on method 5; the descriptive analyses of all copies are not included |
-| Figure S3 | convergence tests | Not included; the convergence tests |
-| Figure S4 | alignment, domain evidence and partner multiplicity across all AMPKγ copies | Built on methods 5 and 7 |
-| Figure S5 | predicted geometry of the three AMP sites | Method 7, `measure_amp_sites.py` |
-| Figure S6 | geometry and confidence across the earlier multimer panel | Not included; the earlier 86-query multimer panel |
-| Figure S7 | partner context and variability of the human multimer predictions | Not included; the partner-context benchmark |
-| Figure S8 | AMPKα activation-loop site | Method 5, `ampka_activation_site.py` |
-| Figure S9 | upstream kinase repertoire and TOR state | Method 10 |
+| Figure S1 | component repertoires across 37 clade blocks alongside the species tree | Method 2, with the species tree (`docs/software.md`) |
+| Figure S2 | the CAMKK-category and LKB1 trees and classification | Method 10 |
+| Figure S3 | how each orthology call was reached and how the criteria behave | Methods 1 and 2; the performance measurements are not included |
+| Figure S4 | tests of focal groups do not support convergence in AMPKα C-terminal traits | Not included; the convergence tests |
+| Figure S5 | contact-position evidence includes all sequences in the AMPKγ analysis set | Built on method 5; the descriptive analyses of all copies are not included |
+| Figure S6 | alignment, domain evidence and partner multiplicity across all AMPKγ copies | Built on methods 5 and 7 |
+| Figure S7 | predicted geometry of the three AMP sites across all AMPKγ copies and the five named controls | Method 7, `measure_amp_sites.py` |
+| Figure S8 | upstream kinase repertoire and TOR state | Method 10 |
+| Figure S9 | the AMPKα activation-loop site | Method 5, `ampka_activation_site.py` |
 | Figure S10 | retained-module length fit and model-sensitivity status | Method 9; the post hoc models are not included |
-| Figure S11 | associations of absence across ten targets | Method 8, `ordered_pair_models.R` |
-| Figure S12 | core-disruption associations after adjustment | Method 8, `core_complement_models.R` |
-| Figure S13 | lifestyle and proteome size as predictors | Not included; the lifestyle models |
-| Figure S14 | reconstructed origins and co-transitions | Method 11; the co-transition count is not included |
-| Figure S15 | how each orthology call was reached | Methods 1 and 2; the performance measurements are not included |
-| Figure S16 | CAMKK-category and LKB1 trees | Method 10 |
+| Figure S11 | associations of absence across the ten targets | Method 8, `ordered_pair_models.R` |
+| Figure S12 | reconstructed origins of absence for all targets and the frequency with which two absences change on the same branch | Method 11; the co-transition count is not included |
+| Figure S13 | lifestyle and proteome size as predictors of TOR-complex simplification and AMPKγ absence or pocket erosion | Not included; the lifestyle models |
+| Figure S14 | geometry and confidence across the earlier multimer panel | Not included; the earlier 86-query multimer panel |
+| Figure S15 | partner context and variability in human multimer predictions | Not included; the partner-context benchmark |
+| Figure S16 | core-disruption associations are not significant after adjustment across the primary family | Method 8, `core_complement_models.R` |
 
 ## 2. The methods, with their scripts in run order
 

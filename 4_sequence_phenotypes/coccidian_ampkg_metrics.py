@@ -9,7 +9,7 @@
 #          residue calls, and (after the rescue) the correspondence check for the two rescued Eimeria copies
 # Outputs: `METRICS_PER_COPY.tsv`, `LOSS_PATTERN_APICOMPLEXA.tsv`, `CONCORDANCE_PER_COPY.tsv`, `GROUP_COMPARISONS.tsv`,
 #          `ANALYSIS_SUMMARY.json` (with the SHA-256 of every input); measurements summarised in Supplementary
-#          Table S4
+#          Table S15
 # Tools:   Python 3 with pandas, NumPy and SciPy (scipy.stats.mannwhitneyu); versions: see envs/
 # <<< deposit header
 # Ran as: build_degeneration_metrics.py
