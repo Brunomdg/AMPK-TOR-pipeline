@@ -24,9 +24,10 @@ to look.
 | `5_phylogenetic_analyses/` | Phylogenetic analyses | Penalised phylogenetic logistic regression with a multistart search, every ordered pair of the ten targets, the AMPKα tail models, and the ancestral-state reconstructions with the origins of absence |
 | `6_structure_prediction_and_pocket/` | Structure prediction and AMPKγ pocket geometry | The domain-preserving prediction queries and the AMP-site geometry of the predicted models |
 
-Two subsections have no directory. The comparison with earlier surveys is computed inside
-`4_sequence_phenotypes/ampkg_contact_scores.py`, which reproduces the earlier single-species site-1 scores
-under the primary procedure and reports every difference with its cause. The development of the *T. gondii*
+Two subsections have no directory. Of the comparison with earlier surveys, only the reproduction of the
+earlier single-species site-1 scores is deposited, in `4_sequence_phenotypes/ampkg_contact_scores.py`, which
+recomputes those scores under the primary procedure and reports every difference with its cause; the
+matched-endpoint comparison with the earlier surveys is not included. The development of the *T. gondii*
 TOR-knockout strains is wet-lab work.
 
 Each stage directory holds an `external_runs/` folder with the command line of every external program that
