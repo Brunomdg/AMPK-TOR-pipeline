@@ -69,7 +69,7 @@
 ## An undetermined tip is neither an absence nor a presence. The 28 proteomes in which
 ## absence cannot be assessed (absence_callable = no), and every species whose only hits the
 ## clade criterion could not place, count on neither side: they do not make a sister lineage
-## look absent and they do not rescue one. This is the rule that an uncertain state is
+## look absent and they do not rescue one. This rule treats an uncertain state as
 ## ambiguity, not absence, applied at the tip, and it is why SISTER_N_UNDET is a column of
 ## its own rather than being folded into one of the other two.
 ##

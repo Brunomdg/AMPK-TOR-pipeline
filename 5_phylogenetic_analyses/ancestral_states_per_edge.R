@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # >>> deposit header
 # Purpose: Reconstructs, for one trait under one coding, the ancestral state at both ends of every edge in each
-#          of 112 blocks (tree, rooting, taxon subset, model); this repaired copy reads the repaired library.
+#          of 112 blocks (tree, rooting, taxon subset, model).
 # Methods: Ancestral-state reconstructions
 # Inputs:  one per-species coding table (`Q0_REPLACEMENT_per_species.tsv`, its second-coding version, or the file
 #          named by Q0_ASR_STANDARD); five species trees (`rooted_A2`, the chronogram `species_chronogram_209`,

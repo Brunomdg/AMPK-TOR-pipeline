@@ -12,9 +12,8 @@
 #          environment [env record]
 # <<< deposit header
 ## Shared library of the second sequence-phenotype chain: the output check, the input check, the writer of table
-## headers, and the state coding helpers. The chain writes only inside its own root; the earlier result folders
-## (the twenty-target tables, the baseline, the earlier publication tables, the main project folder and the earlier
-## runs of both sequence-phenotype chains) are read-only, and a write into any of them stops the script.
+## headers, and the state coding helpers. The chain writes only inside its own root; the other result folders
+## are read-only, and a write into any of them stops the script.
 # deposit path defaults: begin
 _TA210_ENVS = __import__("os").environ.get("TA210_ENVS") or "/gpfs2/scratch/bdigenov/envs"
 _TA210_HOME = __import__("os").environ.get("TA210_HOME") or "/users/b/d/bdigenov"

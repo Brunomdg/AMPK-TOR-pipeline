@@ -156,7 +156,7 @@ def main():
                  "consequence." % ", ".join(unrostered))
 
     # ---- A listed domain-arm method that produced no rows at all has failed; it has
-    # not merely found nothing. This is marked on every row (ARM2_INCOMPLETE=yes) but
+    # not merely found nothing. This failure is marked on every row (ARM2_INCOMPLETE=yes) but
     # does not stop the run: stopping here would block the chosen rule on a condition
     # that held for the whole analysis.
     dead2 = [m for m in ARM2 if delivered.get(m, 0) == 0]

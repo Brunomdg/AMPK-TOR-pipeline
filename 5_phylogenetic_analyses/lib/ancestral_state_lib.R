@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # >>> deposit header
-# Purpose: Repaired library of ancestral-state reconstruction functions (corHMM marginal reconstruction and
+# Purpose: Library of ancestral-state reconstruction functions (corHMM marginal reconstruction and
 #          parsimony) shared by the loss-count script and the per-edge reconstruction script.
 # Methods: Ancestral-state reconstructions
 # Inputs:  none of its own; the caller passes the tree, the species names and the coded tip states

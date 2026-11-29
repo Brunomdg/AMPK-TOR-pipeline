@@ -21,9 +21,9 @@ Everything else the study ran is not included here, and the authors can provide 
 - corrections and reruns;
 - supplementary analyses that apply standard tests to the outputs of these methods.
 
-The runs of standard programs were in that list until the command lines were deposited. They are now in
-`external_runs/`, one file per program and step, with their versions and evidence in `docs/software.md`. The
-programs themselves still have to be installed to rerun a step.
+The command lines of the standard programs are in `external_runs/`, one file per program and step, with
+their versions and evidence in `docs/software.md`. The programs themselves still have to be installed to
+rerun a step.
 
 ## 1. Tables and figures
 
@@ -232,8 +232,7 @@ structures it measures against are in `docs/constants/ampkg_amp_site_structures.
    disruption, with the multistart search.
 3. `5_phylogenetic_analyses/ordered_pair_models.R`: every ordered pair of the ten targets.
 
-Helpers: `5_phylogenetic_analyses/lib/multistart_search.R` and
-`5_phylogenetic_analyses/lib/network10_multistart_helper.R`, which hold the grid of starting
+Helper: `5_phylogenetic_analyses/lib/multistart_search.R`, which holds the grid of starting
 values and the local refinement.
 
 ### Method 9. The AMPKα tail against the retained modules and the upstream kinases
@@ -277,7 +276,7 @@ Helper: `2_candidate_discovery_and_orthology/upstream_kinases/lib/upstream_kinas
 3. `5_phylogenetic_analyses/absence_origins.py`: the number of origins of absence in each reconstruction block.
 
 Helpers:
-- `5_phylogenetic_analyses/lib/ancestral_state_lib.R`, the repaired reconstruction library;
+- `5_phylogenetic_analyses/lib/ancestral_state_lib.R`, the reconstruction library;
 - `5_phylogenetic_analyses/lib/reconstruction_paths.py`;
 - `5_phylogenetic_analyses/lib/output_provenance.R`, which writes the header lines
   of the outputs.
@@ -308,8 +307,8 @@ included, and the data deposit holds the final tables.
 ## 4. The Supplementary Methods, subsection by subsection
 
 The eight subsections of the Supplementary Methods, with the code that implements each. The mapping is by
-content. Where a script's own `# Methods:` header names a different subsection, the header is the earlier
-internal label and the row below says so.
+content. Where a script's own `# Methods:` header names a different subsection, the row below says which
+subsection governs.
 
 ### Proteomes, taxonomy and the species tree
 

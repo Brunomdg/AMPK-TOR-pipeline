@@ -1,7 +1,7 @@
 # >>> deposit header
 # Purpose: The multistart search of the penalised phylogenetic logistic fits: a grid of starting values, then
 #          shrinking local moves ranked by penalised log-likelihood, with the search history and every warning
-#          stored beside each fit. This is the search the Data Availability statement names.
+#          stored beside each fit. This search is the one the Data Availability statement names.
 # Methods: Phylogenetic analyses
 # Inputs:  the model formula, the species data and the pruned tree, passed in by the calling script, which also
 #          sets the output folder `D` before sourcing this file
@@ -9,8 +9,7 @@
 #          `sessionInfo.txt`
 # Tools:   R; phylolm 2.6.5 (phyloglm, logistic_MPLE, btol = 30; the version is checked here)
 # <<< deposit header
-# ordered-pair fits. The two were the same code: the only differences were this header and a hardcoded output
-# folder on the first line of the core copy. `D` now always comes from the caller.
+# ordered-pair fits. `D` always comes from the caller, and this file refuses to run without it.
 if (!exists("D")) stop("REFUSED: the calling script must set D, the output folder, before sourcing this file")
 dir.create(D,recursive=TRUE,showWarnings=FALSE)
 stopifnot(as.character(packageVersion('phylolm'))=='2.6.5')

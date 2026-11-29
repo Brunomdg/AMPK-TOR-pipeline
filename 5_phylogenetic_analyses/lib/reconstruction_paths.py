@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # >>> deposit header
-# Purpose: Repaired path resolver for the origin and co-transition analyses: finds, for every trait under the
+# Purpose: Path resolver for the origin and co-transition analyses: finds, for every trait under the
 #          standard coding, its per-edge and per-block reconstruction files and checks that they were built
 #          from the per-species table they must cite.
 # Methods: Ancestral-state reconstructions

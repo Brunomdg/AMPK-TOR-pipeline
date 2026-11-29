@@ -5,7 +5,7 @@
 # Methods: Phylogenetic regressions
 # Inputs:  the species-state table `T2_presence_long.tsv` and ortholog table `T1_ortholog_table.tsv`;
 #          `10_validation/LKB1_sequence_validation.tsv`, `04_camkk_subfamilies/CAMKK_constituent_species.tsv`;
-#          the rebuilt `TORC_core_states.tsv`, `AMPKa_activation_species.tsv` and `upstream_kinase_states.tsv`
+#          `TORC_core_states.tsv`, `AMPKa_activation_species.tsv` and `upstream_kinase_states.tsv`
 # Outputs: `05_upstream_architecture/CAMKK_LKB1_architecture.tsv`, `RBX2_ARCHITECTURE_REPRODUCTION.tsv`,
 #          `architecture_by_AMPKa_state.tsv`, `TOR_upstream_decomposition.tsv`, `CAMKK_constituent_by_clade.tsv`
 # Tools:   Python 3 (standard library); versions: see envs/
@@ -13,7 +13,7 @@
 ## Assigns each of the 210 species an upstream-kinase state from its LKB1 and CAMKK-category states and writes
 ## descriptive breakdowns. The state describes which upstream kinases were found and does not require AMPKα; AMPKα
 ## presence is a column, so the subset of species that retain AMPKα can be taken later. The TORC1 and TORC2 core
-## states are derived from the species-state table and checked against the rebuilt core-state table. Every row
+## states are derived from the species-state table and checked against the core-state table. Every row
 ## gives the kind of evidence behind its LKB1 call, so the table shows how many LKB1-positive species rest on
 ## candidate copies rather than on declared positive controls. An LKB1 presence without sequence support becomes
 ## UNKNOWN_LKB1_SUPPORT in the sequence-supported state and is never turned into an absence.

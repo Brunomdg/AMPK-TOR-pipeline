@@ -622,7 +622,7 @@ def main():
     # by that split for taxon-sampling reasons alone, which says nothing about the
     # contaminant screen.
     #
-    # This is not hypothetical. Measured on SIN1: all 25 tips outside the split
+    # This case is not hypothetical. Measured on SIN1: all 25 tips outside the split
     # are ciliates (Stentor x11, Paramecium x7, Ichthyophthirius, Oxytricha,
     # Pseudocohnilembus, Stylonychia, both Tetrahymena), and none of the 14
     # binding controls is a ciliate. The withheld Tetrahymena control falls

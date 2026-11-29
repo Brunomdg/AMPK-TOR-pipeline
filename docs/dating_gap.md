@@ -59,7 +59,7 @@ The two differ, so the file that still exists is not the file that ran. The surv
 here in its place, because it is not the code that produced the result, and the script of record is not
 reconstructed.
 
-This is the only part of the dating that cannot be reproduced from a record. The inputs, the rooting, the
+This gap is the only part of the dating that cannot be reproduced from a record. The inputs, the rooting, the
 calibration set and its drops, the model, the smoothing sweep, the selection rule and the resulting file are
 all recorded.
 

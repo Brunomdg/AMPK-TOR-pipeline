@@ -4,16 +4,14 @@
 #          the table writer with its banner line, the CAMKK reference list and the species-state helpers.
 # Methods: several steps (shared helper)
 # Inputs:  the publication tables `T1_ortholog_table.tsv`, `T1b_orthologs_retained.tsv` and `T2_presence_long.tsv`;
-#          the rebuilt
 #          `rbx1_species_traits.tsv`, `TORC_core_states.tsv` and `upstream_kinase_states.tsv`
 # Outputs: none of its own; write() and record_outputs() write each step's tables and `11_logs/outputs_<step>.tsv`
 # Tools:   Python 3 (standard library); paths of MAFFT and IQ-TREE 3 (orthofinder3 environment); versions: see envs/
 # <<< deposit header
 ## Shared helpers for the upstream-kinase refit scripts in this folder: folder locations, the check of the input
 ## tables, the banner line written at the top of every output table, the table writer and the species-state
-## helpers, adapted from rbx2c_common.py with the folders changed. The scripts write only inside this refit's own
-## output folder; the earlier analysis folders, the baseline and the live project are read-only, and a write into
-## any of them stops the run. A subfamily label or a sequence-support status is an annotation added after the
+## helpers. The scripts write only inside this folder's own output folder; the other analysis folders are
+## read-only, and a write into any of them stops the run. A subfamily label or a sequence-support status is an annotation added after the
 ## orthology calls and never decides one.
 # deposit path defaults: begin
 _TA210_ENVS = __import__("os").environ.get("TA210_ENVS") or "/gpfs2/scratch/bdigenov/envs"
